@@ -1,0 +1,23 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Griffith325.theorem_1_1_main",
+    "Griffith325.corollary_1_2_partial_reg",
+    "Griffith325.theorem_1_1_c1_alpha_half",
+    "Griffith325.theorem_1_1_c1_half",
+    "Griffith325.corollary_1_2_partial_regularity",
+    "Griffith325.Registry.lemma_4_2_affine_anticoncentration",
+    "Griffith325.lemma_4_3_good_direction_cone",
+    "Griffith325.lemma_4_4_antipodal_jacobian",
+    "Griffith325.lemma_5_1_nitsche_reflection",
+    "Griffith325.Registry.prop_5_3_svd_hyperplane_bound",
+    "Griffith325.Registry.lemma_9_1_constant_hierarchy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
