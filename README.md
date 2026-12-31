@@ -1,38 +1,45 @@
 # Energy-Minimizing Griffith Cracks Are Regular Almost Everywhere in Every Dimension, Solving Labourie and Lemenant's (2023) Open Problem
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-29)  
+**Version:** `v2` (2026-12-31)  
 **Permanent record:** https://mathpreprints.org/GGDCJ.JMFXV  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25738413  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25738412
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25853225  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25738412  
+**Hexagon Math:** https://hexagonmath.org/2612.13173
 
 ## Abstract
 
-In the variational theory of brittle fracture, a crack $K$ and the displacement $u$ of a linearly elastic body minimize the Griffith energy, which is the elastic energy of $u$ outside $K$ plus the surface area $\mathcal{H}^{N-1}(K)$ of the crack. We prove that in every dimension $N\ge 2$, and for every constant symmetric positive-definite elasticity tensor, the crack of a local minimizer is a $C^{1,1/2}$ hypersurface outside a relatively closed set of $\mathcal{H}^{N-1}$-measure zero. Labourie and Lemenant (2023) proved regularity in every dimension at places where the crack is flat and separates the two sides of a ball, and they named it a difficult open problem to show that this separation holds almost everywhere. We remove the separation assumption. In the plane this was done by Friedrich, Labourie and Stinson with a piecewise Korn inequality that is known, to our knowledge, only for $N=2$. Our main result is an $\varepsilon$-regularity theorem for local almost-minimizers with gauge $h(t)=h(1)t^\alpha$, $0<\alpha<1$: if, in a ball centered on the crack, the crack is flat enough, the normalized jump of the displacement across it is large enough and the gauge is small enough, then in a smaller concentric ball the crack is a $C^{1,\alpha/2}$ graph, and a $C^{1,1/2}$ hypersurface if $h\equiv 0$. The new step is a quantitative separation theorem in every dimension, which uses no piecewise Korn inequality and does not assume that the crack is rectifiable: if a flat crack in a ball has nearly minimal area, the elastic energy is small, and the displacement has a definite and nearly constant jump across the crack, then a smaller concentric ball is separated by a Lipschitz graph that lies in the crack up to a set of small area. The proof integrates the symmetric gradient along lines in an open cone of directions, and combines the Besicovitch–Federer projection theorem with the Hardy–Littlewood maximal inequality.
+In the variational theory of brittle fracture, a crack K and a displacement u minimize the Griffith energy: the elastic energy outside K plus the crack area ℋ^(N−1)(K). We prove that in every dimension N ≥ 2, for every constant symmetric positive-definite elasticity tensor, the crack of the strong representative of a GSBD² local minimizer is a C^(1,1/2) hypersurface outside a relatively closed ℋ^(N−1)-null set. We thus remove the a priori separation assumption of Labourie and Lemenant (2023) and solve their open problem without piecewise Korn inequalities. For a coral local almost-minimizer with gauge h(t) = h(1) t^α (0 < α < 1), if a ball centered on K is flat enough, with large normalized jump and small gauge, then K is a C^(1,α/2) graph in a smaller concentric ball (and C^(1,1/2) on the same concentric ball when h ≡ 0). The new step is a quantitative local separation theorem in ℝ^N assuming no rectifiability, proved by antipodal cone slicing.
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_griffith_crack_regularity/tree/main/lean (checked with Lean 4, lake comparator, and nanoda).
+
+This repository includes a partial Lean 4 (`v4.37.1`) formalization covering `11` compared declarations in `lean/RegistryChallenge.lean` (built against version 1 of the paper and unchanged on `main`), using only Lean's three standard axioms with no `sorry` placeholders in the proof library, no custom Lean axioms, and no assumed computer checks:
+
+- **6 unconditional declarations:** Lemmas 4.2, 4.3, 4.4, 5.1, Proposition 5.3 Step 3 (SVD hyperplane bound), and Lemma 6.1 (constant hierarchy; numbered Lemma 9.1 in version 1 and in `lean/`, proof in Appendix C of version 2), proved directly from Mathlib.
+- **5 conditional declarations:** Theorem 1.1, Corollary 1.2, and their projections/alias, proved given the explicit typed hypothesis bundle `Griffith325.PublishedExternalInputs`, which packages published external theorems from the literature together with 20 steps of this paper's own proof (including elasticity/compactness, `GSBD²`/Caccioppoli, `LD` mollification, localized tilt decay, and frozen-area Dirichlet steps) assumed as typed hypotheses rather than proved in this repository.
+
+Theorem numbers as in version 2 of the paper (in `lean/`, which keeps version 1 numbering, Lemma 6.1 is named Lemma 9.1; Theorem 1.1, Corollary 1.2, Lemmas 4.2, 4.3, 4.4, 5.1, and Proposition 5.3 have the same numbers in both versions).
+
+See [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the full item-by-item accounting and verification commands.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_griffith_crack_regularity/
 
 ## Contents
 
-- `paper/griffith_crack_regularity_v1.pdf`: the paper (v1, 41 pages).
-- `paper/griffith_crack_regularity_v1.tex`: its LaTeX source.
-- `lean/`: partial Lean 4 formalization of Theorem 1.1, Corollary 1.2, and six standalone proof kernels from version 1 of the paper (see `lean/README.md`).
-- `LICENSE`: license terms for the Lean formalization.
+- `paper/griffith_crack_regularity_v2.pdf`: the paper (v2, 47 pages).
+- `paper/griffith_crack_regularity_v2.tex`: its LaTeX source.
+- `paper/fig1_regularity_timeline.pdf, paper/fig2_obstacle_extension.pdf, paper/fig3_cone_separation.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
-## Lean 4 verification
-
-Lean 4 source: https://github.com/david44hello/paper_griffith_crack_regularity/tree/main/lean
-
-This repository includes a **partial** Lean 4 (`v4.37.1`) formalization covering 11 compared declarations in `lean/RegistryChallenge.lean` from version 1 of the paper, with no `sorry` placeholders and no custom axioms (only Lean's three standard logical axioms):
-
-- **6 unconditional declarations:** Lemmas 4.2, 4.3, 4.4, 5.1, Proposition 5.3 Step 3 (SVD hyperplane bound), and Lemma 9.1 (constant hierarchy), proved directly from Mathlib.
-- **5 conditional declarations:** Theorem 1.1, Corollary 1.2, and their projections/alias, proved given the explicit typed hypothesis bundle `Griffith325.PublishedExternalInputs`, which packages published external theorems from the literature together with 20 steps of this paper's own proof (including elasticity/compactness, `GSBD²`/Caccioppoli, `LD` mollification, localized tilt decay, and frozen-area Dirichlet steps) assumed as typed hypotheses rather than proved in this repository.
-
-All 11 compared declarations are checked independently by Lean 4, `nanoda`, and `lake comparator` (`lake build Griffith325 RegistrySolution && lake env lean PrintAxioms.lean && lake --no-cache comparator` from `lean/`). See [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the full item-by-item accounting.
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean formalization (`lean/`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [LICENSE](LICENSE).
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

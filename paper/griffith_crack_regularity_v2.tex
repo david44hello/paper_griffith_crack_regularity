@@ -1,12 +1,14 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,mathrsfs,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\dimen\footins=9.2in
+\skip\footins=4pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.80}
 \emergencystretch=1.5em
 \raggedbottom
 \hypersetup{
@@ -19,6 +21,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openquestion}[theorem]{Open Question}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -53,39 +56,69 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
 \footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25738413}{December 29, 2026, 04:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GGDCJ.JMFXV}{mathpreprints.org/GGDCJ.JMFXV}
 \end{center}
-\vspace{0.5\baselineskip}
+\vspace{0.05\baselineskip}
 
 \begin{abstract}
-In the variational theory of brittle fracture, a crack $K$ and the displacement $u$ of a linearly elastic body minimize the Griffith energy, which is the elastic energy of $u$ outside $K$ plus the surface area $\mathcal{H}^{N-1}(K)$ of the crack. We prove that in every dimension $N\ge 2$, and for every constant symmetric positive-definite elasticity tensor, the crack of a local minimizer is a $C^{1,1/2}$ hypersurface outside a relatively closed set of $\mathcal{H}^{N-1}$-measure zero. Labourie and Lemenant (2023) proved regularity in every dimension at places where the crack is flat and separates the two sides of a ball, and they named it a difficult open problem to show that this separation holds almost everywhere. We remove the separation assumption. In the plane this was done by Friedrich, Labourie and Stinson with a piecewise Korn inequality that is known, to our knowledge, only for $N=2$. Our main result is an $\varepsilon$-regularity theorem for local almost-minimizers with gauge $h(t)=h(1)t^\alpha$, $0<\alpha<1$: if, in a ball centered on the crack, the crack is flat enough, the normalized jump of the displacement across it is large enough and the gauge is small enough, then in a smaller concentric ball the crack is a $C^{1,\alpha/2}$ graph, and a $C^{1,1/2}$ hypersurface if $h\equiv 0$. The new step is a quantitative separation theorem in every dimension, which uses no piecewise Korn inequality and does not assume that the crack is rectifiable: if a flat crack in a ball has nearly minimal area, the elastic energy is small, and the displacement has a definite and nearly constant jump across the crack, then a smaller concentric ball is separated by a Lipschitz graph that lies in the crack up to a set of small area. The proof integrates the symmetric gradient along lines in an open cone of directions, and combines the Besicovitch--Federer projection theorem with the Hardy--Littlewood maximal inequality.\footnotemark[2]
+In the variational theory of brittle fracture, a crack $K$ and a displacement $u$ minimize the Griffith energy: the elastic energy outside $K$ plus the crack area $\mathcal{H}^{N-1}(K)$. We prove that in every dimension $N\ge 2$, for every constant symmetric positive-definite elasticity tensor, the crack of the strong representative of a $GSBD^2$ local minimizer is a $C^{1,1/2}$ hypersurface outside a relatively closed $\mathcal{H}^{N-1}$-null set. We thus remove the \emph{a priori} separation assumption of Labourie and Lemenant (2023) and solve their open problem without piecewise Korn inequalities. For a coral local almost-minimizer with gauge $h(t)=h(1)t^\alpha$ ($0<\alpha<1$), if a ball centered on $K$ is flat enough, with large normalized jump and small gauge, then $K$ is a $C^{1,\alpha/2}$ graph in a smaller concentric ball (and $C^{1,1/2}$ on the same concentric ball when $h\equiv 0$). The new step is a quantitative local separation theorem in $\mathbb{R}^N$ assuming no rectifiability, proved by \emph{antipodal cone slicing}.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/GGDCJ.JMFXV}{mathpreprints.org/GGDCJ.JMFXV} and \href{https://github.com/david44hello/paper_griffith_crack_regularity/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-29, 04:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25738413}{doi:10.5281/zenodo.25738413} (latest \href{https://doi.org/10.5281/zenodo.25738412}{25738412}) \textperiodcentered{} \href{https://github.com/david44hello/paper_griffith_crack_regularity/tree/v1}{GitHub v1}
+\item \textbf{2026-12-31, 23:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25853225}{doi:10.5281/zenodo.25853225} \textperiodcentered{} \href{https://github.com/david44hello/paper_griffith_crack_regularity/tree/v2}{GitHub v2}
 \end{itemize}}
-\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_griffith_crack_regularity/tree/main/lean}}
+\footnotetext[2]{\raggedright \scriptsize \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\fontsize{6.4}{7.5}\selectfont}Lean source link (when available): \url{https://github.com/david44hello/paper_griffith_crack_regularity/tree/main/lean}}
 \setcounter{footnote}{2}
-
 
 \section{Introduction}\label{sec:intro}
 
-How smooth is the crack in a brittle body? In the variational theory of Francfort and Marigo~\cite{FM98} the crack and the displacement together minimize the Griffith energy, the elastic energy of the body plus the surface area of the crack. We prove that in every space dimension $N\ge2$ the crack of a local minimizer is a $C^{1,1/2}$ hypersurface, except for a relatively closed set of zero area (Corollary~\ref{cor:partial-reg}). Labourie and Lemenant~\cite{LL23} had proved regularity in every dimension at places where the crack is flat and also separates the two sides of a ball, and had left open whether this separation holds almost everywhere. For $N=2$ the separation assumption was removed by Friedrich, Labourie, and Stinson~\cite{FLS25reg}. Here it is removed in every dimension.
+How smooth is the crack in a brittle body? In the variational theory of Francfort and Marigo~\cite{FM98} (based on Griffith's energy balance~\cite{Gri21}; see also~\cite{BFM08}), the crack and the displacement together minimize the Griffith energy, which adds the elastic energy of the body to the surface area of the crack. We prove that in every space dimension $N\ge 2$ the crack of a local minimizer is a $C^{1,1/2}$ hypersurface, except for a relatively closed set of zero area (Corollary~\ref{cor:partial-reg}). Labourie and Lemenant~\cite{LL23} had proved regularity in every dimension at places where the crack is flat and also separates the two sides of a ball, and had left open whether this separation holds almost everywhere. For $N=2$ the separation assumption was removed by Friedrich, Labourie, and Stinson~\cite{FLS25reg}. Here we remove it in every dimension (Figure~\ref{fig:timeline} and Table~\ref{tab:comparison}).
 
-In this theory a linearly elastic body occupies an open domain $\Omega \subset \R^N$ ($N \ge 2$), and its crack set $K \subset \Omega$ and its elastic displacement $u \in W^{1,2}_{\mathrm{loc}}(\Omega \setminus K; \R^N)$ minimize the Griffith energy
+In this model, a linearly elastic body occupies an open domain $\Omega \subset \R^N$ ($N \ge 2$). Its crack set $K \subset \Omega$ and elastic displacement $u \in W^{1,2}_{\mathrm{loc}}(\Omega \setminus K; \R^N)$ minimize the Griffith energy
 \begin{equation}\label{eq:griffith-energy}
-\mathcal{G}(u, K; U) := \int_{U \setminus K} \C e(u) : e(u)\,dx + \HH^{N-1}(K \cap U),
+\mathcal{G}(u, K; U) := \int_{U \setminus K} \C e(u) : e(u)\,dx + \HH^{N-1}(K \cap U)
 \end{equation}
-for open sets $U\subset\Omega$. Here $\HH^{N-1}$ is the $(N-1)$-dimensional Hausdorff measure, that is, the surface area, $e(u) := \frac{1}{2}(\nabla u + \nabla u^T)$ is the linearized strain tensor and $\C$ is a constant symmetric positive-definite fourth-order elasticity tensor. The function space $GSBD(\Omega)$ and its slicing, trace, and jump-rectifiability theory were introduced by Dal Maso~\cite{DM13}, while unconstrained $GSBD^2$ compactness and weak existence for Griffith minimization were established by Chambolle and Crismale~\cite{CC21}; existence of strong minimizers $(u, K)$ with relatively closed crack set $K = \overline{J_u} \cap \Omega$ and $\HH^{N-1}(K \setminus J_u) = 0$, where $J_u$ is the jump set of $u$, together with local two-sided Ahlfors $(N-1)$-regularity of $K$, was proved by Conti--Focardi--Iurlano~\cite{CFI19} (with an approximation result from~\cite{CFI16}) in dimension $N = 2$ and by Chambolle--Conti--Iurlano~\cite{CCI19}, Chambolle--Crismale~\cite{CC19}, and Friedrich--Labourie--Stinson~\cite{FLS25} in arbitrary dimension $N \ge 2$.
+on open sets $U \subset \Omega$. Here $\HH^{N-1}$ denotes the $(N-1)$-dimensional Hausdorff measure, $e(u) := \frac{1}{2}(\nabla u + \nabla u^T)$ is the linearized strain tensor, and $\C$ is a constant symmetric positive-definite fourth-order elasticity tensor.
 
-Unlike the scalar Mumford--Shah functional, where classical partial regularity in all dimensions was proved by Ambrosio--Fusco--Pallara~\cite{AFP97} (see also Lemenant~\cite{Lem09,Lem11}, and David~\cite{Dav09,Dav10} for related methods for almost-minimal sets), the vectorial Griffith energy controls only the symmetric gradient $e(u)$, preventing truncation, coarea slicing on scalar level sets, and standard tilt-excess competitors. In dimension $N = 2$, $C^{1,\gamma}$ partial regularity was first obtained under a connectedness assumption on $K$ by Babadjian--Iurlano--Lemenant~\cite{BI23}. In arbitrary dimension $N \ge 2$, Labourie and Lemenant~\cite{LL23} proved $C^{1,\gamma}$ $\eps$-regularity under an \emph{a priori} topological separating condition: if $K$ is sufficiently flat in $B(x_0, r_0)$ \emph{and} topologically separates the two polar caps of $B(x_0, r_0)$, then $K$ is a $C^{1,\gamma}$ hypersurface in a smaller ball. They point out that their result therefore does not give regularity $\HH^{N-1}$-almost everywhere, and that proving the separating condition almost everywhere is ``a difficult open problem because of the lack of co-area formula for the symmetrized gradient''~\cite[Section~1]{LL23}.
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{fig1_regularity_timeline.pdf}
+\caption{Griffith crack regularity across dimension $N \ge 2$ and H\"older exponent $C^{1,\gamma}$ (constant symmetric positive-definite $\C$). \textup{(a)}~Babadjian--Iurlano--Lemenant~\cite{BI22} (2D connected isotropic) and Labourie--Lemenant~\cite{LL23} (all $N \ge 2$, \emph{a priori} separating) gave conditional $C^{1,\gamma}$ ($\gamma > 0$). \textup{(b)}~Friedrich--Labourie--Stinson~\cite{FLS25reg} proved unconditional $C^{1,1/2}$ in $N = 2$ via 2D piecewise Korn~\cite{Fri18}, leaving $N \ge 3$ open. \textup{(c)}~Corollary~\ref{cor:partial-reg} proves unconditional $\HH^{N-1}$-a.e.\ $C^{1,1/2}$ partial regularity ($h \equiv 0$) and Theorem~\ref{thm:main} proves $C^{1,\alpha/2}$ $\eps$-regularity ($0 < \alpha < 1$) in every $N \ge 2$ via antipodal cone slicing.}
+\label{fig:timeline}
+\end{figure}
+
+Weak and strong existence for~\eqref{eq:griffith-energy} are now well established in every dimension. Dal Maso~\cite{DM13} introduced the space $GSBD(\Omega)$ along with its slicing, trace, and jump-rectifiability theory. Using Friedrich's two-dimensional piecewise Korn inequality~\cite{Fri18}, Friedrich and Solombrino~\cite{FS18} proved unconstrained $GSBD^2$ existence in the plane, and Chambolle and Crismale~\cite{CC21} extended $GSBD^2$ compactness and weak existence to all $N \ge 2$. Strong minimizers $(u, K)$---with a relatively closed crack $K = \overline{J_u} \cap \Omega$, $\HH^{N-1}(K \setminus J_u) = 0$, and two-sided Ahlfors $(N-1)$-regularity---were then obtained in dimension two by Conti, Focardi, and Iurlano~\cite{CFI17,CFI19}, and in all dimensions $N \ge 2$ by Chambolle--Conti--Iurlano~\cite{CCI19}, Chambolle--Crismale~\cite{CC19}, and Friedrich--Labourie--Stinson~\cite{FLS25}.
+
+Once we have a strong minimizer, we would like to know that the crack is actually a smooth surface where tangent planes and local energy release rates make sense. For the scalar Mumford--Shah functional, Ambrosio, Fusco, and Pallara~\cite{AFP97} proved $C^{1,\gamma}$ partial regularity in every dimension (see also Lemenant~\cite{Lem10,Lem11} and David~\cite{Dav09,Dav10}). Here the problem is much harder: the Griffith energy controls only the symmetric gradient $e(u)$, so we cannot truncate $u$, apply the scalar coarea formula, or build standard tilt-excess competitors.
+
+\begin{table}[t!]
+\centering
+\caption{Regularity theorems for Griffith minimizers and almost-minimizers.}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Result & Dim. & Topology & Elasticity \& method & Regularity \\
+\midrule
+Babadjian--Iurlano--Lemenant~\cite{BI22} & $2$ & $K$ connected & Isotropic (Airy), $h \equiv 0$ & $C^{1,\gamma}$ (some $\gamma \in (0,\tfrac12)$) \\
+Labourie--Lemenant~\cite{LL23} & $\ge 2$ & $K$ separates $B$ & $|e(u)|^2$, gauge $t^\alpha$ & $C^{1,\gamma}$ (some $\gamma \in (0,\alpha)$) \\
+Friedrich--Labourie--Stinson~\cite{FLS25reg} & $2$ & None & Constant $\C$; 2D piecewise Korn & $C^{1,\alpha/2}$; $C^{1,1/2}$ ($h \equiv 0$) \\
+This paper (Thm.~\ref{thm:main}, Cor.~\ref{cor:partial-reg}) & $\ge 2$ & None & Constant $\C$; Korn-free & $C^{1,\alpha/2}$; $C^{1,1/2}$ ($h \equiv 0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In dimension $N = 2$, $C^{1,\gamma}$ partial regularity (for some $\gamma \in (0, 1/2)$) was first obtained for isotropic minimizers ($h \equiv 0$) under a connectedness assumption on $K$ by Babadjian--Iurlano--Lemenant~\cite{BI22}. In arbitrary dimension $N \ge 2$, Labourie and Lemenant~\cite{LL23} proved $C^{1,\gamma}$ $\eps$-regularity (for some $\gamma \in (0, \alpha)$) under an \emph{a priori} topological separating condition: if $K$ is sufficiently flat in $B(x_0, r_0)$ \emph{and} topologically separates the two polar caps of $B(x_0, r_0)$, then $K$ is a $C^{1,\gamma}$ hypersurface in a smaller ball. They point out that their result therefore does not give regularity $\HH^{N-1}$-almost everywhere, and that proving the separating condition almost everywhere is ``a difficult open problem because of the lack of co-area formula for the symmetrized gradient''~\cite[Section~1]{LL23}.
 
 In dimension $N = 2$, this obstruction was overcome by Friedrich, Labourie, and Stinson~\cite{FLS25reg}. They introduced the normalized hole area $\eta_K(x_0, r_0)$, that is, $r_0^{1-N}$ times the smallest area that must be added to $K$ so that it separates the ball, and a normalized jump $J_u(x_0, r_0)$ of the displacement across the crack. They showed that flat balls with large jump have small hole area, and they obtained partial regularity in $\R^2$ without a topological assumption, with the exponents $\alpha/2$ for almost-minimizers and $1/2$ for minimizers. Their proof uses planar curves and Friedrich's piecewise Korn inequality~\cite{Fri18}. To our knowledge, this inequality is not known in dimensions $N\ge3$ (see also~\cite[Section~1]{Lab26}).
 
-In this paper, we prove $\eps$-regularity of Griffith local almost-minimizers and $\HH^{N-1}$-almost everywhere partial regularity of strong Griffith minimizers without a separating condition in \emph{all dimensions $N \ge 2$}. For $N=2$ these are the results of~\cite{FLS25reg}, here with a proof that does not use the piecewise Korn inequality; for $N\ge 3$ they are new.
+In this paper, we prove $\eps$-regularity of coral Griffith local almost-minimizers and $\HH^{N-1}$-almost everywhere partial regularity of strong Griffith minimizers without a separating condition in \emph{all dimensions $N \ge 2$}. For $N=2$ these are the results of~\cite{FLS25reg}, here with a proof that does not use the piecewise Korn inequality; for $N\ge 3$ they are new.
 
 \subsection{Main results}
 
@@ -127,24 +160,25 @@ Let $N \ge 2$, let $\C$ satisfy~\eqref{eq:ellipticity}, and let $u \in GSBD^2(\O
 
 Near each point of $K\setminus K_{\mathrm{sing}}$ the crack is a $C^{1,1/2}$ hypersurface, so it separates every sufficiently small ball centered at this point. Hence the separating condition of~\cite{LL23} holds $\HH^{N-1}$-almost everywhere on the crack of a Griffith minimizer.
 
+
 \subsection{Overview of the proof}
 
-Our approach follows the strategy of~\cite{LL23,FLS25reg}. From~\cite{FLS25reg} we take the normalized jump $J_u(x_0,r_0)$, the normalized hole area $\eta_K(x_0,r_0)$, and the plan to show that six quantities stay small together at all scales once they are small at one scale (Lemma~\ref{lem:joint-small}). These are the flatness $\beta_K$, the normalized elastic energy $\omega_u(x_0,r_0)=r_0^{1-N}\int_{B(x_0,r_0)\setminus K}|e(u)|^2\,dx$, the inverse $J_u(x_0,r_0)^{-1}$ of the normalized jump, the hole area $\eta_K$, the gauge $h$, and the bad mass $m_K$, which is the normalized area of the crack near the points where flatness or separation fails at some smaller scale (Section~\ref{sec:stopping}). From~\cite{LL23} we take the extension lemma, the stopping-time argument, and the compactness lemma for quasiminimizers. Two things are needed to pass from $N=2$ to all dimensions: a substitute for the piecewise Korn inequality, which is the main new part, and new arguments at several places where the geometry for $N\ge3$ differs from that of the plane. The three parts of the proof are as follows.
+Our approach follows the strategy of~\cite{FLS25reg,LL23}. From~\cite{FLS25reg} we take the normalized jump $J_u(x_0,r_0)$, the normalized hole area $\eta_K(x_0,r_0)$, and the plan to show that six quantities stay small together at all scales once they are small at one scale (Lemma~\ref{lem:joint-small}). These are the flatness $\beta_K$, the normalized elastic energy $\omega_u(x_0,r_0)=r_0^{1-N}\int_{B(x_0,r_0)\setminus K}|e(u)|^2\,dx$, the inverse $J_u(x_0,r_0)^{-1}$ of the normalized jump, the hole area $\eta_K$, the gauge $h$, and the bad mass $m_K$, which is the normalized area of the crack near the points where flatness or separation fails at some smaller scale (Appendix~\ref{sec:stopping}). From~\cite{LL23} we take the extension lemma, the stopping-time argument, and the compactness lemma for quasiminimizers. Two things are needed to pass from $N=2$ to all dimensions: a substitute for the piecewise Korn inequality, which is the main new part, and new arguments at several places where the geometry for $N\ge3$ differs from that of the plane. The three parts of the proof are as follows.
 
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \emph{Quantitative local separation without a piecewise Korn inequality (Sections~\ref{sec:local-sep} and~\ref{sec:hole-filling}).}
 Proposition~\ref{prop:hole-filling} says that the hole area $\eta_K$ is small if the crack is flat, the jump is large and the gauge is small. We argue by contradiction and pass to a limit with the compactness theorem of Chambolle and Crismale~\cite{CC21}. The limit interface is the boundary, inside the ball, of the region where the normalized displacements converge to the limit of the rigid motions on the upper side. Near almost every point of this interface the cracks are flat and have almost the area of a flat disk. We show this by comparison, with a reflection of Nitsche's type (Lemma~\ref{lem:nitsche}, cf.~\cite{Nit81}) that needs only the symmetric gradient. After a normalization in each small ball, the jump is in the limit a nonzero infinitesimal rigid motion. It may vanish at some points, but it is bounded from below away from a neighborhood of one explicit hyperplane of $\R^{N-1}$, and there we apply Theorem~\ref{thm:local-sep}. This theorem holds in all dimensions $N\ge2$. It uses neither a piecewise Korn inequality nor rectifiability of $K$. In the proof of Proposition~\ref{prop:hole-filling}, the standard Korn--Poincar\'e inequality is used only in parts of the ball that contain no crack.
 
-The proof of Theorem~\ref{thm:local-sep} integrates the symmetric gradient along lines with directions $(w,1)$, where $w$ runs through a small ball $W\subset\R^{N-1}$ such that the jump has a definite component along both $(w,1)$ and $(-w,1)$. A line that misses $K$ carries a definite amount of energy, so all but a small set of lines meet $K$ (cf.~\cite[Lemma~4.4]{LL25}). By the Besicovitch--Federer projection theorem~\cite{Mat95}, the purely unrectifiable part of $K$ has null projection for almost every $w$. The identity
+The proof of Theorem~\ref{thm:local-sep}, which we call \emph{antipodal cone slicing}, integrates the symmetric gradient along lines with directions $(w,1)$, where $w$ runs through a small ball $W\subset\R^{N-1}$ such that the jump has a definite component along both $(w,1)$ and $(-w,1)$. A line that misses $K$ carries a definite amount of energy, so all but a small set of lines meet $K$ (cf.~\cite[Lemma~4.4]{LL25}). By the Besicovitch--Federer projection theorem~\cite{Mat95}, the purely unrectifiable part of $K$ has null projection for almost every $w$. The identity
 \[
 \tfrac12\big(|\nu\cdot(w,1)|+|\nu\cdot(-w,1)|\big)=\max\big(|\nu_N|,|\nu'\cdot w|\big)\le1
 \]
 for unit normals $\nu=(\nu',\nu_N)$ and $|w|\le 1/4$ (Lemma~\ref{lem:antipodal}) compares the area of $K$ with its projections in the two directions. Since the area of $K$ is nearly minimal, it follows, whatever the direction of the jump is, that up to a set of small area the tangent planes of $K$ make an angle of at most $60^\circ$ with the horizontal plane, that the unrectifiable part of $K$ is small, and that most lines meet $K$ only once. The Hardy--Littlewood maximal inequality on $\R^{N-1}$ then gives a subset $S$ of $K$ whose projection covers the disk up to a small set. If two points of $S$ lay too steeply above one another, there would be a point $q$ between them with one line free of cracks to the lower side and one to the upper side, while most other lines through $q$ meet $K$ at most once. By a lemma on affine functions (Lemma~\ref{lem:affine-ac}), for some $w\in W$ the component of the displacement at $q$ along $(w,1)$ would then be close to its values on both sides of the crack at once. This contradicts the choice of $W$. So $S$ lies on a Lipschitz graph. We extend this graph to the whole disk; the extension separates a smaller ball, and only a small part of it lies outside $K$.
 
-\item \emph{Minimal separating extensions (Section~\ref{sec:ext}).}
+\item \emph{Minimal separating extensions (Section~\ref{sec:ext} and Appendix~\ref{app:ext-bv}).}
 In the plane, a smallest separating set that contains $K$ can be studied with curves. Here we obtain it from sets that minimize the perimeter in $B(x_0,r_0)\setminus K$ among all sets that contain the part of the ball above the slab around an optimal hyperplane and do not meet the part below it. We prove that minimizers exist, that they correspond exactly to the smallest closed separating sets, and that they satisfy a lower density bound (Theorem~\ref{thm:min-sep}). If $K$ is the crack of an almost-minimizer and the gauge is small, this bound and a comparison argument show that minimal separating extensions are Ahlfors regular, that is, their area in a ball of radius $r$ centered on them is comparable to $r^{N-1}$ (Lemma~\ref{lem:ext-ahlfors}).
 
-\item \emph{Higher dimensions, and the regularity of the crack (Sections~\ref{sec:scaling}--\ref{sec:main}).}
+\item \emph{Higher dimensions, and the regularity of the crack (Section~\ref{sec:main} and Appendices~\ref{sec:scaling}--\ref{app:reg-aux}).}
 The following five steps replace or adapt arguments from the plane.
 (a) To compare $\eta_K$ at different scales we use an explicit flattening lemma for sets of finite perimeter (Lemma~\ref{lem:radial-flat}) and distinguish two cases for the angle between optimal hyperplanes (Lemma~\ref{lem:eta-scale}).
 (b) Between comparable scales, the mean rigid motions $a^\pm$ change by at most a constant times $r_0^{1/2}\omega_u^{1/2}$. Over many scales these bounds need not have a bounded sum, because $\omega_u(x_0,r)$ may be as large as $(r/r_0)^{1-N}\omega_u(x_0,r_0)$. We therefore use the smaller power $\omega_u^{1/(4(N-1))}$, for which the sum is bounded (Lemma~\ref{lem:jump-stab}).
@@ -152,7 +186,7 @@ The following five steps replace or adapt arguments from the plane.
 (d) Competitors for $K$ and for its separating extension $E$ are compared by gluing along a sphere that meets $E$ in a set of zero area (Lemma~\ref{lem:comp-transfer}).
 (e) In the plane, the flatness is bounded by the square root of the minimality defect, that is, of the area that a deformation of the crack can save. This fails for $N\ge3$, where minimal surfaces such as the catenoid are not flat. We use Proposition~\ref{prop:defect} together with the compactness lemma~\cite[Lemma~4.1]{LL23} instead.
 
-We apply this around every point of $K$ near $x_0$. Once the six quantities are small at all scales around all these points, we have $m_K=\eta_K=0$ and power decay of $\omega_u$ there. We then prove, by smooth approximation and the extension lemma~\cite[Lemma~3.1]{LL23}, that the region on one side of $K$ is an almost-minimizer of the perimeter with gauge $\Lambda r^\alpha$. Quantitative decay of the tilt excess and height bounds~\cite{GNR22} (cf.\ Tamanini~\cite{Tam82}) give $C^{1,\alpha/2}$ graph regularity in all dimensions. For $h\equiv0$, elliptic regularity up to the boundary on straightened half-balls improves $\alpha$ to $1$, and a comparison of Campanato's type with constant coefficients gives $C^{1,1/2}$ regularity in the same ball.
+We apply this around every point of $K$ near $x_0$. Once the six quantities are small at all scales around all these points, we have $m_K=\eta_K=0$ and power decay of $\omega_u$ there. We then prove, by smooth approximation and the extension lemma~\cite[Lemma~3.1]{LL23}, that the region on one side of $K$ is an almost-minimizer of the perimeter with gauge $\Lambda r^\alpha$. Quantitative decay of the tilt excess and height bounds~\cite{GNR22} (cf.\ Tamanini~\cite{Tam82}) give $C^{1,\alpha/2}$ graph regularity in all dimensions (Proposition~\ref{prop:perim-c1alpha}). For $h\equiv0$, elliptic regularity up to the boundary on straightened half-balls improves $\alpha$ to $1$, and a comparison of Campanato's type with constant coefficients gives $C^{1,1/2}$ regularity in the same concentric ball (Proposition~\ref{prop:c1-half-upgrade}).
 \end{enumerate}
 
 One step in the proof of Theorem~\ref{thm:local-sep} has a close precedent. Labourie and Lemenant~\cite[Lemma~4.4]{LL25} bound the size of the holes that a flat crack leaves in a projection, by integrating the symmetric gradient along segments that pass through the holes. Labourie~\cite{Lab26} shows with this method, in every dimension, that in flat balls with small energy the projections of the crack onto all nearby hyperplanes miss only a small area, and deduces that cracks are locally contained in uniformly rectifiable sets with big pieces of Lipschitz graphs. The estimate~\eqref{eq:shadow-gap} below is of the same kind. Neither paper shows that the crack is a $C^1$ hypersurface near almost all of its points. What Theorem~\ref{thm:local-sep} adds is the step from projections to separation: a single Lipschitz graph, which lies in the crack up to a set of small area, separates the ball. For $N=2$, Friedrich, Labourie, and Stinson~\cite{FLS26} prove in addition that the singular set has Hausdorff dimension less than one; for $N\ge3$ we prove only that its area is zero.
@@ -202,7 +236,7 @@ D^\pm_t(x_0, r_0; P) := \big\{x \in B(x_0, r_0) : \pm (x - x_0)\cdot \nu > t\big
 \]
 When a single optimal hyperplane $P \in \mathcal{P}_{\mathrm{opt}}(K; x_0, r_0)$ with unit normal $\nu(x_0, r_0)$ is fixed, we abbreviate $D^\pm_t(x_0, r_0) := D^\pm_t(x_0, r_0; P)$.
 \item \emph{Separation:} We say that a relatively closed set $E \subset B(x_0, r_0)$ \emph{separates} $B(x_0, r_0)$ (with respect to $P \in \mathcal{P}_{\mathrm{opt}}(E; x_0, r_0)$) if $\beta_E(x_0, r_0) \le 1/2$ and $D^+_{\beta_E r_0}(x_0, r_0; P)$, $D^-_{\beta_E r_0}(x_0, r_0; P)$ lie in distinct connected components of $B(x_0, r_0) \setminus E$. (For a fixed set $E$, this property is independent of the choice of optimal hyperplane $P \in \mathcal{P}_{\mathrm{opt}}(E; x_0, r_0)$; see~\cite[Remark~2.8]{LL23}.)
-\item \emph{Normalized jump:} When $\beta_K(x_0, r_0) \le 1/2$ and $\int_{B(x_0, r_0) \setminus K} |e(u)|^2\,dx < \infty$ (in particular whenever $h(r_0) \le \eps_{\mathrm{Ahlf}}$ or $B(x_0, r_0) \Subset \Omega$), fixing an optimal hyperplane $P \in \mathcal{P}_{\mathrm{opt}}(K; x_0, r_0)$ (all overlap estimates in Section~\ref{sec:scaling} accommodate any choice of optimal hyperplane), Korn--Poincar\'e on the Lipschitz caps $D^\pm_{\beta_K(x_0, r_0) r_0}(x_0, r_0; P)$ gives $u \in W^{1,2}(D^\pm_{\beta_K r_0}; \R^N)$, so we define the mean rigid motions $a^\pm_{x_0, r_0}(y) := A^\pm(x_0, r_0) y + b^\pm(x_0, r_0)$ by
+\item \emph{Normalized jump:} When $\beta_K(x_0, r_0) \le 1/2$ and $\int_{B(x_0, r_0) \setminus K} |e(u)|^2\,dx < \infty$ (in particular whenever $h(r_0) \le \eps_{\mathrm{Ahlf}}$ or $B(x_0, r_0) \Subset \Omega$), fixing an optimal hyperplane $P \in \mathcal{P}_{\mathrm{opt}}(K; x_0, r_0)$ (all overlap estimates in Appendix~\ref{sec:scaling} accommodate any choice of optimal hyperplane), Korn--Poincar\'e on the Lipschitz caps $D^\pm_{\beta_K(x_0, r_0) r_0}(x_0, r_0; P)$ gives $u \in W^{1,2}(D^\pm_{\beta_K r_0}; \R^N)$, so we define the mean rigid motions $a^\pm_{x_0, r_0}(y) := A^\pm(x_0, r_0) y + b^\pm(x_0, r_0)$ by
 \begin{align*}
 A^\pm(x_0, r_0) &:= \fint_{D^\pm_{\beta_K r_0}} \frac{\nabla u - \nabla u^T}{2}\,dx, \\
 b^\pm(x_0, r_0) &:= \fint_{D^\pm_{\beta_K r_0}} \big(u(x) - A^\pm(x_0, r_0) x\big)\,dx,
@@ -223,50 +257,15 @@ and define
 (following~\cite{FLS25reg}). Existence of minimizers (called \emph{minimal separating extensions} of $K$ in $B(x_0, r_0)$) under these exact hypotheses is proved in Theorem~\ref{thm:min-sep}.
 \end{enumerate}
 
-Under the blow-up rescaling $\tilde{u}(x) := r_0^{-1/2} u(x_0 + r_0 x)$ and $\tilde{K} := r_0^{-1}(K - x_0)$ in $B_1$ (transporting the chosen optimal hyperplanes and, for $m_K$, the selected minimal separating extension $E$, with the two cap labels interchangeable), the pair $(\tilde{u}, \tilde{K})$ is a Griffith local almost-minimizer with gauge $\tilde{h}(t) = h(r_0 t)$, and all of $\omega_u$, $\beta_K$, $\beta^{\bil}_K$, $J_u$, $\eta_K$ (and the bad mass $m_K$ introduced in Section~\ref{sec:stopping}) are invariant.
+Under the blow-up rescaling $\tilde{u}(x) := r_0^{-1/2} u(x_0 + r_0 x)$ and $\tilde{K} := r_0^{-1}(K - x_0)$ in $B_1$ (transporting the chosen optimal hyperplanes and, for $m_K$, the selected minimal separating extension $E$, with the two cap labels interchangeable), the pair $(\tilde{u}, \tilde{K})$ is a Griffith local almost-minimizer with gauge $\tilde{h}(t) = h(r_0 t)$, and all of $\omega_u$, $\beta_K$, $\beta^{\bil}_K$, $J_u$, $\eta_K$ (and the bad mass $m_K$ introduced in Appendix~\ref{sec:stopping}) are invariant.
 
-We also record the elementary radial-cone $BV$ flattening lemma used both in the hole-filling proof (Section~\ref{sec:hole-filling}) and in scaling $\eta_K$ (Section~\ref{sec:scaling}).
 
-\begin{lemma}[Explicit radial-cone $BV$ flattening]\label{lem:radial-flat}
-Let $\beta \in [0, 1/8]$, let $K \subset B_1 \cap \{|x_N| \le \beta\}$ be relatively closed, and let $Q \subset B_1$ be a set of finite perimeter in $B_1$. Suppose there exist $s \in [1/2, 3/4]$ and $c \in (0, 1/4]$ with $s + c \le 1$ such that $B(p_+, c) \subset Q \cap D^+_\beta$ and $B(p_-, c) \subset (B_1 \setminus Q) \cap D^-_\beta$, where $p_\pm := \pm s e_N$. Define
-\[
-\widetilde{Q} := (Q \cup D^+_\beta) \setminus D^-_\beta.
-\]
-Then $D^+_\beta \subset \widetilde{Q} \subset B_1 \setminus D^-_\beta$ and
-\begin{equation}\label{eq:radial-flat}
-P(\widetilde{Q}; B_1 \setminus K) \le C_{\mathrm{cone}}(N, c, s)\, P(Q; B_1 \setminus K), \qquad C_{\mathrm{cone}}(N, c, s) := 1 + \frac{4 (4/c)^{N-1}}{s - 1/8}.
-\end{equation}
-\end{lemma}
 
-\begin{proof}
-The set $\widetilde{Q}$ coincides with $Q$ on $B_1 \setminus (\overline{D^+_\beta} \cup \overline{D^-_\beta})$ and has zero perimeter inside $D^+_\beta \cup D^-_\beta$. Its only new reduced boundary inside $B_1$ lies on the flat disks $F^\pm := B_1 \cap \{x_N = \pm \beta\}$.
-\begin{itemize}
-\item If $\beta > 0$, $F^+$ and $F^-$ are disjoint: at $\HH^{N-1}$-a.e.\ $x \in (\partial^* \widetilde{Q} \setminus \partial^* Q) \cap F^+$, the lower trace satisfies $\Tr_{F^+}^{(-)}(\chi_Q)(x) = 0$ and the upper trace must also vanish (else $x \in \partial^* Q \cap F^+$), so $\Tr_{F^+}^{(+)}(\chi_{D^+_\beta \setminus Q})(x) = 1$; symmetrically on $F^-$, $\Tr_{F^-}^{(-)}(\chi_{Q \cap D^-_\beta})(x) = 1$.
-\item If $\beta = 0$, $F^+ = F^- = F := B_1 \cap \{x_N = 0\}$ coincide and $\widetilde{Q} = D^+_0$ up to an $\LL^N$-null set: at $\HH^{N-1}$-a.e.\ $x \in (\partial^* \widetilde{Q} \setminus \partial^* Q) \cap F$, the two one-sided traces of $\chi_Q$ across $F$ must agree (either both $0$, giving $\Tr_F^{(+)}(\chi_{D^+_0 \setminus Q})(x) = 1$, or both $1$, giving $\Tr_F^{(-)}(\chi_{Q \cap D^-_0})(x) = 1$).
-\end{itemize}
-In both cases ($\beta > 0$ and $\beta = 0$),
-\[
-\HH^{N-1}\big((\partial^* \widetilde{Q} \setminus \partial^* Q) \cap (F^+ \cup F^-)\big) \le \int_{F^+} \Tr_{F^+}^{(+)}(\chi_{D^+_\beta \setminus Q})\,d\HH^{N-1} + \int_{F^-} \Tr_{F^-}^{(-)}(\chi_{Q \cap D^-_\beta})\,d\HH^{N-1}.
-\]
-
-Set $u := \chi_{D^+_\beta \setminus Q} \in BV(D^+_\beta)$, which vanishes a.e.\ on $B(p_+, c) \subset D^+_\beta$. Define the affine cone map $\Phi : F^+ \times [0, t_0] \to \overline{D^+_\beta}$ by
-\[
-\Phi(y', t) := (1 - t)(y', \beta) + t p_+, \qquad t_0 := 1 - \frac{c}{4}.
-\]
-Because $D^+_\beta$ is convex, $\Phi(F^+ \times (0, t_0]) \subset D^+_\beta$. Since $|(y', \beta) - p_+| \le 2$, we have $|\partial_t \Phi| \le 2$ and $|\Phi(y', t_0) - p_+| = \frac{c}{4}|(y', \beta) - p_+| \le \frac{c}{2} < \frac{3c}{4}$, while $\det D\Phi(y', t) = (1 - t)^{N-1}(s - \beta) \ge (c/4)^{N-1}(s - \beta) > 0$ on $F^+ \times [0, t_0]$. Let $(u_j) \subset C^\infty(D^+_\beta) \cap W^{1,1}(D^+_\beta)$ approximate $u$ strictly in $BV(D^+_\beta)$ (constructed via partition-of-unity mollification as in~\cite[Theorem~3.9]{AFP00} with mollification radii $< c/4$ so that $u_j \equiv 0$ on $B(p_+, 3c/4)$ for large $j$). Then $u_j(\Phi(y', t_0)) = 0$ for every $y' \in F^+$, so the fundamental theorem of calculus along $t \in (0, t_0]$ gives, for $\HH^{N-1}$-a.e.\ $y' \in F^+$,
-\[
-|\Tr_{F^+}(u_j)(y')| \le \int_0^{t_0} |\nabla u_j(\Phi(y', t))|\,|\partial_t \Phi(y', t)|\,dt \le 2 \int_0^{t_0} |\nabla u_j(\Phi(y', t))|\,dt.
-\]
-Integrating over $y' \in F^+$ and changing variables via $\Phi$ yields
-\[
-\int_{F^+} |\Tr_{F^+}(u_j)(y')|\,d\HH^{N-1}(y') \le \frac{2 (4/c)^{N-1}}{s - \beta} \int_{D^+_\beta} |\nabla u_j(x)|\,dx.
-\]
-Passing to $j \to \infty$ by continuity of the $BV$ trace under strict convergence~\cite[Theorem~3.88]{AFP00} yields $\int_{F^+} \Tr_{F^+}^{(+)}(\chi_{D^+_\beta \setminus Q})\,d\HH^{N-1} \le \frac{2 (4/c)^{N-1}}{s - \beta} P(Q; D^+_\beta)$. The symmetric argument on $D^-_\beta$ with $p_- = -s e_N$ bounds $\int_{F^-} \Tr_{F^-}^{(-)}(\chi_{Q \cap D^-_\beta})\,d\HH^{N-1}$ by $\frac{2(4/c)^{N-1}}{s - \beta} P(Q; D^-_\beta)$. Since $K \cap (D^+_\beta \cup D^-_\beta) = \emptyset$, $\beta \le 1/8$ (so $s - \beta \ge s - 1/8 > 0$), and the part of $\partial^* Q \cap (F^+ \cup F^-)$ outside $K$ is already counted in $P(Q; B_1 \setminus K)$, adding the boundary contributions gives~\eqref{eq:radial-flat}.
-\end{proof}
+For the hole-filling construction (Section~\ref{sec:hole-filling}) and the scaling of $\eta_K$ (Appendix~\ref{sec:scaling}), we also use an explicit radial-cone $BV$ flattening estimate (Lemma~\ref{lem:radial-flat}), proved in Appendix~\ref{app:ext-bv}.
 
 \section{Minimal Separating Extensions via Caccioppoli Obstacle Minimization}\label{sec:ext}
 
-In this section we establish existence, exact perimeter equivalence, and two-sided Ahlfors regularity of minimal separating extensions in arbitrary dimension $N \ge 2$.
+In this section we show that minimal separating extensions exist in every dimension $N \ge 2$, have exact perimeter equivalence, and are two-sided Ahlfors regular. Because the crack $K$ may still have holes when we run the decay estimates, we enlarge $K$ to a minimal separating set $E_*$ inside the flatness slab and account for the added area $\HH^{N-1}(E_* \setminus K)$ through $\eta_K$. Since planar curves are not available for $N \ge 3$, we build $E_*$ as a Caccioppoli flat-obstacle perimeter minimizer (Figure~\ref{fig:obstacle}), and we use the lower density bound~\eqref{eq:ext-lower-dens} to see that taking the closure of the support adds no area.
 
 \begin{theorem}[Minimal separating extensions in $\R^N$]\label{thm:min-sep}
 Let $x_0 \in \R^N$, $r_0 > 0$, and let $K \subset B(x_0, r_0)$ be relatively closed and coral with $x_0 \in K$, $\beta_K(x_0, r_0) \le 1/2$, and $\HH^{N-1}(K \cap B(x_0, r_0)) < \infty$. For each optimal hyperplane $P \in \mathcal{P}_{\mathrm{opt}}(K; x_0, r_0)$, let $D^\pm(P) := D^\pm_{\beta_K(x_0, r_0) r_0}(x_0, r_0; P)$ and define the obstacle class (up to $\LL^N$-null sets)
@@ -296,54 +295,13 @@ Moreover, for every minimizer $E \in \mathcal{C}_{\mathrm{sep}}(K; B(x_0, r_0))$
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}
-By scaling and translation, assume $B(x_0, r_0) = B_1$ and $\beta := \beta_K(0, 1) \le 1/2$.
 
-\emph{Proof of \textup{(1)}.} Fixing any $P_0 \in \mathcal{P}_{\mathrm{opt}}(K; 0, 1)$ and testing with a half-ball $\Omega_0$ bounded by $P_0$ shows $\mathfrak{m} \le \omega_{N-1} < \infty$. Let $(P_j, \Omega_j) \in \mathcal{O}(K; B_1)$ satisfy $P(\Omega_j; B_1 \setminus K) \to \mathfrak{m}$. For each $j$, the measure-theoretic essential boundary satisfies $\partial^e \Omega_j \cap B_1 \subset (\partial^e \Omega_j \cap (B_1 \setminus K)) \cup K$; since $\Omega_j$ has finite perimeter in $B_1 \setminus K$, $\HH^{N-1}(\partial^e \Omega_j \cap (B_1 \setminus K)) = P(\Omega_j; B_1 \setminus K) < \infty$ by~\cite[Theorem~3.61]{AFP00}, whence $\HH^{N-1}(\partial^e \Omega_j \cap B_1) \le P(\Omega_j; B_1 \setminus K) + \HH^{N-1}(K \cap B_1) < \infty$. By Federer's criterion~\cite[4.5.11]{Fed69} (see also~\cite[Theorem~3.61 and Proposition~3.62]{AFP00}), each $\Omega_j$ has finite perimeter in $B_1$ with
-\[
-P(\Omega_j; B_1) \le P(\Omega_j; B_1 \setminus K) + \HH^{N-1}(K \cap B_1) \le \omega_{N-1} + 1 + \HH^{N-1}(K \cap B_1) < \infty.
-\]
-By compactness of the oriented optimal-hyperplane set (equipping each $P \in \mathcal{P}_{\mathrm{opt}}(K; 0, 1)$ with a unit normal $\nu_P \in S^{N-1}$ labeling $D^+(P)$; reversing $\nu_P$ replaces $\Omega$ by $B_1 \setminus \Omega$ without changing $P(\Omega; B_1 \setminus K)$) and $BV(B_1)$ compactness~\cite[Theorem~12.26]{Mag12}, a subsequence satisfies $P_j \to P_* \in \mathcal{P}_{\mathrm{opt}}(K; 0, 1)$ with unit normals $\nu_j \to \nu_*$ and $\chi_{\Omega_j} \to \chi_{\Omega_*}$ in $L^1(B_1)$. Every compact subset $F \Subset D^\pm(P_*)$ is contained in $D^\pm(P_j)$ for all sufficiently large $j$, so $|F \setminus \Omega_*| = 0$ (for $F \Subset D^+(P_*)$) and $|F \cap \Omega_*| = 0$ (for $F \Subset D^-(P_*)$); exhausting $D^\pm(P_*)$ by compact subsets gives $(P_*, \Omega_*) \in \mathcal{O}(K; B_1)$ (choosing the precise representative matching $D^\pm(P_*)$ pointwise). Lower semicontinuity of perimeter in the open set $B_1 \setminus K$ yields $P(\Omega_*; B_1 \setminus K) \le \liminf_j P(\Omega_j; B_1 \setminus K) = \mathfrak{m}$. The identical argument with $P_j \equiv P$ gives existence for each fixed $P$.
-
-\emph{Proof of \textup{(2)}.} Rotate so $P = \{x_N = 0\}$, with $D^\pm = D^\pm(P)$. Fix $x \in \spt(\|D\chi_{\Omega_*}\|) \cap (B_1 \setminus K)$ and $r > 0$ with $B(x, r) \subset B_1 \setminus K$. Since $\|D\chi_{\Omega_*}\|(D^+ \cup D^-) = 0$, we have $|x_N| \le \beta$. If $\beta = 0$, then $\Omega_* = \{x_N > 0\} \cap B_1$ a.e.\ and $P(\Omega_*; B(x, r)) = \omega_{N-1} r^{N-1}$. Assume now $\beta > 0$ and consider three exhaustive regimes.
-
-\emph{Regime A ($r \ge 4\beta$).} The balls $B(x \pm \frac{5r}{8} e_N, \frac{r}{8})$ lie inside $B(x, r)$ (since $\frac{5}{8} + \frac{1}{8} = \frac{3}{4} < 1$) and inside $D^\pm$ respectively (since $\pm(x_N \pm \frac{5r}{8}) - \frac{r}{8} \ge \frac{r}{2} - \beta \ge \beta$). Thus $\min(|\Omega_* \cap B(x, r)|, |B(x, r) \setminus \Omega_*|) \ge \omega_N (r/8)^N$, and the relative isoperimetric inequality on $B(x, r)$~\cite[Proposition~12.37]{Mag12} gives $P(\Omega_*; B(x, r)) \ge c_1(N) r^{N-1}$.
-
-\emph{Regime B ($0 < r < \beta$).} Since $\diam(B(x, r)) = 2r < 2\beta = \dist(D^+, D^-)$, $B(x, r)$ meets at most one of $D^+, D^-$; by symmetry assume $B(x, r) \cap D^- = \emptyset$. Set $m(t) := |B(x, t) \setminus \Omega_*|$ for $t \in (0, r]$. Because $x \in \spt(\|D\chi_{\Omega_*}\|)$, $m(t) > 0$ for all $t > 0$. For every $t \in (0, r)$, the inward competitor $\Omega_* \cup B(x, t)$ belongs to $\mathcal{O}(K; B_1; P)$ (as $B(x, t) \cap D^- = \emptyset$ and $B(x, t) \Subset B_1 \setminus K$). By minimality of $\Omega_*$, for a.e.\ $t \in (0, r)$ (where $P(\Omega_*; \partial B(x, t)) = 0$),
-\[
-P(\Omega_*; B(x, t)) \le \HH^{N-1}(\partial B(x, t) \setminus \Omega_*) = m'(t).
-\]
-Let $t_* := \sup\{t \in (0, r] : m(t) > \frac{1}{2}|B(x, t)|\}$ (setting $t_* := 0$ if the set is empty). On $(t_*, r]$, $0 < m(t) \le \frac{1}{2}|B(x, t)|$, so the relative isoperimetric inequality on $B(x, t)$ gives $c_{\mathrm{iso}}(N) m(t)^{(N-1)/N} \le P(\Omega_*; B(x, t)) \le m'(t)$ a.e., i.e., $\frac{d}{dt}(m(t)^{1/N}) \ge c_{\mathrm{iso}}(N)/N$. Integrating from $t_*$ to $r$ and using $m(t_*) \ge \frac{1}{2}\omega_N t_*^N$ yields
-\[
-m(r)^{1/N} \ge \Big(\frac{\omega_N}{2}\Big)^{1/N} t_* + \frac{c_{\mathrm{iso}}(N)}{N} (r - t_*) \ge c_2(N) r \implies |B(x, r) \setminus \Omega_*| \ge c_2(N)^N r^N.
-\]
-Next we bound $v(r) := |\Omega_* \cap B(x, r)|$ from below. Set $d := \beta - x_N \ge 0$.
-\begin{itemize}
-\item If $d \le r/2$, then $B(x + \frac{3r}{4} e_N, \frac{r}{8}) \subset B(x, r) \cap D^+ \subset \Omega_* \cap B(x, r)$ (as $x_N + \frac{3r}{4} - \frac{r}{8} = \beta - d + \frac{5r}{8} \ge \beta + \frac{r}{8} > \beta$), so $v(r) \ge \omega_N (r/8)^N$.
-\item If $d > r/2$, then $B(x, r/2)$ is disjoint from both $D^+$ and $D^-$, so the outward competitor $\Omega_* \setminus B(x, t)$ lies in $\mathcal{O}(K; B_1; P)$ for every $t \in (0, r/2)$. Running the identical differential inequality on $v(t) = |\Omega_* \cap B(x, t)|$ over $(0, r/2)$ yields $v(r) \ge v(r/2) \ge c_2(N)^N (r/2)^N$.
-\end{itemize}
-Combining both volume lower bounds with the relative isoperimetric inequality on $B(x, r)$ gives $P(\Omega_*; B(x, r)) \ge c_3(N) r^{N-1}$.
-
-\emph{Regime C ($\beta \le r < 4\beta$).} Applying Regime B to $B(x, \beta/2) \subset B(x, r)$ gives $P(\Omega_*; B(x, r)) \ge P(\Omega_*; B(x, \beta/2)) \ge c_3(N)(\beta/2)^{N-1} \ge c_3(N) 8^{1-N} r^{N-1}$.
-
-Setting $c_{\mathrm{ext}, N} := \min(c_1(N), c_3(N) 8^{1-N}, \omega_{N-1})$ establishes~\eqref{eq:ext-lower-dens}.
-
-\emph{Proof of \textup{(3)}.} Let $(P_*, \Omega_*)$ be a global minimizer of~(1), and put $\Sigma_* := \spt(\|D\chi_{\Omega_*}\|) \cap (B_1 \setminus K)$ and $E_* := K \cup \Sigma_*$. Clearly $E_*$ is relatively closed in $B_1$, $K \subset E_*$, and $\Sigma_* \cap (D^+(P_*) \cup D^-(P_*)) = \emptyset$, so $E_* \subset \{\dist(\cdot, P_*) \le \beta_K(0, 1)\}$ and $\beta_{E_*}(0, 1) = \beta_K(0, 1)$. Moreover, $E_*$ is coral (by corality of $K$ on $K$, and by~\eqref{eq:ext-lower-dens} on $\Sigma_*$, since every $x \in \Sigma_*$ satisfies $\dist(x, K) > 0$).
-
-To show that taking the closure adds no area, let $Z := \Sigma_* \setminus \partial^* \Omega_*$. Since $\mu := \|D\chi_{\Omega_*}\| = \HH^{N-1}\llcorner \partial^* \Omega_*$ is a finite Radon measure on $B_1 \setminus K$ with $\mu(Z) = 0$, for any $\delta, \rho > 0$ choose an open set $U \subset B_1 \setminus K$ containing $Z$ with $\mu(U) < \delta$. By Vitali's covering theorem, select pairwise disjoint balls $B(x_j, r_j) \subset U$ ($x_j \in Z$, $r_j < \rho$) such that $Z \subset \bigcup_j B(x_j, 5 r_j)$. By~\eqref{eq:ext-lower-dens},
-\[
-\sum_j (5 r_j)^{N-1} \le 5^{N-1} c_{\mathrm{ext}, N}^{-1} \sum_j \mu(B(x_j, r_j)) \le 5^{N-1} c_{\mathrm{ext}, N}^{-1} \delta.
-\]
-Letting $\delta \to 0$ and $\rho \to 0$ gives $\HH^{N-1}(Z) = 0$, hence $\HH^{N-1}(E_* \setminus K) = \HH^{N-1}(\partial^* \Omega_* \cap (B_1 \setminus K)) = P(\Omega_*; B_1 \setminus K) = \mathfrak{m}$.
-
-Next, $E_*$ separates $D^+(P_*)$ from $D^-(P_*)$ in $B_1$: if a continuous path $\gamma : [0,1] \to B_1 \setminus E_*$ joined $D^+(P_*)$ to $D^-(P_*)$, then $\gamma([0,1])$ would admit a connected open neighborhood $V \Subset B_1 \setminus E_*$ on which $D\chi_{\Omega_*} = 0$, forcing $\chi_{\Omega_*}$ to be a.e.\ constant on $V$, contradicting $\chi_{\Omega_*} = 1$ a.e.\ on $V \cap D^+(P_*)$ and $\chi_{\Omega_*} = 0$ a.e.\ on $V \cap D^-(P_*)$. Thus $E_* \in \mathcal{C}_{\mathrm{sep}}(K; B_1; P_*) \subset \mathcal{C}_{\mathrm{sep}}(K; B_1)$.
-
-Conversely, let $E \in \mathcal{C}_{\mathrm{sep}}(K; B_1)$ with $\HH^{N-1}(E \setminus K) < \infty$. By definition of $\mathcal{C}_{\mathrm{sep}}(K; B_1)$, there exists an optimal hyperplane $P \in \mathcal{P}_{\mathrm{opt}}(K; 0, 1)$ such that $E \in \mathcal{C}_{\mathrm{sep}}(K; B_1; P)$. Let $\Omega^E_+$ be the connected component of $B_1 \setminus E$ containing $D^+(P)$. Because $E$ separates $D^+(P)$ from $D^-(P)$ in $B_1$, $\Omega^E_+ \in \mathcal{O}(K; B_1; P)$ and $(P, \Omega^E_+) \in \mathcal{O}(K; B_1)$. Since $\partial \Omega^E_+ \cap B_1 \subset E$ has finite $\HH^{N-1}$-measure, Federer's criterion~\cite[Proposition~3.62]{AFP00} implies that $\Omega^E_+$ has finite perimeter in $B_1$ with $\partial^* \Omega^E_+ \cap B_1 \subset E$, so
-\[
-\mathfrak{m} \le P(\Omega^E_+; B_1 \setminus K) = \HH^{N-1}\big((\partial^* \Omega^E_+ \cap B_1) \setminus K\big) \le \HH^{N-1}(E \setminus K).
-\]
-This proves~\eqref{eq:ext-equiv}. If $E \in \mathcal{C}_{\mathrm{sep}}(K; B_1)$ attains $\mathfrak{m}$, equality forces $(P, \Omega^E_+)$ to minimize~(1) (hence $\Omega^E_+$ minimizes in $\mathcal{O}(K; B_1; P)$) with $P(\Omega^E_+; B_1 \setminus K) = \mathfrak{m}$ and $\HH^{N-1}((E \setminus K) \setminus \partial^* \Omega^E_+) = 0$; corality of $E$ then yields $\|D\chi_{\Omega^E_+}\|(B(x, r)) = \HH^{N-1}(E \cap B(x, r)) > 0$ for all $x \in E \setminus K$ and $B(x, r) \subset B_1 \setminus K$, so $E \setminus K \subset \spt(\|D\chi_{\Omega^E_+}\|)$.
-\end{proof}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.88\textwidth]{fig2_obstacle_extension.pdf}
+\caption{Caccioppoli flat-obstacle minimization in Theorem~\ref{thm:min-sep} (translated so $x_0 = 0$). Minimizing perimeter in $B(0, r_0) \setminus K$ over optimal hyperplanes $P \in \mathcal{P}_{\mathrm{opt}}(K; 0, r_0)$ and measurable sets $\Omega_*$ containing the upper polar cap $D^+_\beta$ and avoiding $D^-_\beta$ produces a minimal bridge $\Sigma_* = E_* \setminus K$ of area $\eta_K(0, r_0) r_0^{N-1}$ satisfying the uniform lower density bound~\eqref{eq:ext-lower-dens} on every ball $B(x, r) \subset B(0, r_0) \setminus K$ centered at $x \in \Sigma_*$.}
+\label{fig:obstacle}
+\end{figure}
 
 \begin{lemma}[Ahlfors regularity of minimal separating extensions]\label{lem:ext-ahlfors}
 Let $(u, K)$ be a Griffith local almost-minimizer in $\Omega \subset \R^N$ with $B(x_0, r_0) \subset \Omega$, $\beta_K(x_0, r_0) \le 1/2$, and $h(r_0) \le \eps_{\mathrm{Ahlf}}$, and let $E$ be a minimal separating extension of $K$ in $B(x_0, r_0)$. Then:
@@ -356,15 +314,7 @@ C_{\mathrm{ext}}^{-1} r^{N-1} \le \HH^{N-1}(E \cap B(x, r)) \le C_{\mathrm{ext}}
 \end{enumerate}
 \end{lemma}
 
-\begin{proof}
-Part~(1) follows directly from Theorem~\ref{thm:min-sep}(2)--(3). For the lower bound in~(2), if $x \in K$ we apply~\eqref{eq:lower-ahlf}; if $x \in E \setminus K$ and $B(x, r/2) \cap K = \emptyset$ we apply~(1) on $B(x, r/2)$; otherwise there exists $y \in K \cap B(x, r/2)$, so $B(y, r/2) \subset B(x, r)$ and~\eqref{eq:lower-ahlf} gives $\HH^{N-1}(E \cap B(x, r)) \ge C_{\mathrm{Ahlf}}^{-1}(r/2)^{N-1}$.
-
-For the upper bound in~(2), let $P \in \mathcal{P}_{\mathrm{opt}}(K; x_0, r_0)$ be an optimal hyperplane for which $E \in \mathcal{C}_{\mathrm{sep}}(K; B(x_0, r_0); P)$ and $(P, \Omega^E_+)$ minimizes Theorem~\ref{thm:min-sep}(1). Rescale $B(x_0, r_0)$ to $B_1$ and rotate so $P = \{x_N = 0\}$, and put $S := \{y \in B_1 : |y_N| \le \beta_K(0, 1)\}$. For any $B(x, r) \subset B_1$ and a.e.\ $r' \in (0, r)$ (where $P(\Omega^E_+; \partial B(x, r')) = 0$), the set $\widetilde{\Omega} := \Omega^E_+ \cup (B(x, r') \cap S)$ lies in $\mathcal{O}(K; B_1; P)$ because $S \cap D^-(P) = \emptyset$. Minimality of $\Omega^E_+$ in $\mathcal{O}(K; B_1; P)$ yields
-\[
-\HH^{N-1}\big((E \setminus K) \cap B(x, r')\big) = P(\Omega^E_+; B(x, r') \setminus K) \le \HH^{N-1}\big(\partial(B(x, r') \cap S)\big) \le (\sigma_N + 2\omega_{N-1})(r')^{N-1}.
-\]
-(If $\beta_K(0, 1) = 0$, then $E \setminus K$ lies in the hyperplane $P$ and this bound is immediate.) Letting $r' \nearrow r$ and adding $\HH^{N-1}(K \cap B(x, r)) \le C_{\mathrm{Ahlf}} r^{N-1}$ from~\eqref{eq:energy-ahlf} yields~\eqref{eq:ext-ahlf}.
-\end{proof}
+The proofs of Theorem~\ref{thm:min-sep} and Lemma~\ref{lem:ext-ahlfors} proceed via $BV$ compactness, a three-regime isoperimetric differential inequality inside $B(x_0, r_0) \setminus K$, and slab-cap comparison; we give them in full in Appendix~\ref{app:ext-bv}.
 
 \section{A Quantitative Local Separation Theorem Without Piecewise Korn}\label{sec:local-sep}
 
@@ -398,7 +348,7 @@ P(E^+; B_{7/16} \setminus K) \le \HH^{N-1}(\Gamma \setminus K) \le \theta.
 \end{equation}
 \end{theorem}
 
-We begin with three elementary lemmas.
+We begin with three elementary lemmas for antipodal cone slicing (Figure~\ref{fig:cone-sep}): affine anti-concentration on a direction ball (Lemma~\ref{lem:affine-ac}), choosing a cone $W$ aligned with $a^+$ in both $+w$ and $-w$ directions (Lemma~\ref{lem:good-cone}), and an antipodal Jacobian identity that bounds tilt, unrectifiability, and overlap together (Lemma~\ref{lem:antipodal}).
 
 \begin{lemma}[Affine anti-concentration on a ball]\label{lem:affine-ac}
 Let $N \ge 2$, $\rho_0 > 0$, $W = B^{N-1}(w_*, \rho_0) \subset \R^{N-1}$, and $L(w) = \alpha \cdot w + \beta$ ($\alpha \in \R^{N-1}$, $\beta \in \R$). Suppose $A \subset W$ is measurable with $\LL^{N-1}(A) \ge \frac{1}{4}\LL^{N-1}(W)$ and $|L(w)| \le M_0$ for all $w \in A$. Then
@@ -442,6 +392,14 @@ and whenever $|\nu_N| \ge 1/2$, we have $|\nu \cdot (w, 1)| > 1/4$.
 \begin{proof}
 Using $\frac{1}{2}(|a + b| + |a - b|) = \max(|a|, |b|)$ with $a = \nu_N$, $b = \nu' \cdot w$ gives $\max(|\nu_N|, |\nu' \cdot w|) \le \max(|\nu_N|, 1/4) \le 1 - \frac{1}{2}\mathbf{1}_{\{|\nu_N| < 1/2\}}$. If $|\nu_N| \ge 1/2$, then $|\nu'| = \sqrt{1 - \nu_N^2} \le \sqrt{3}/2$, so $|\nu \cdot (w, 1)| \ge \frac{1}{2} - \frac{\sqrt{3}}{8} > \frac{1}{4}$.
 \end{proof}
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig3_cone_separation.pdf}
+\caption{Antipodal cone slicing in Theorem~\ref{thm:local-sep} for a sufficiently flat crack $K \subset B_1 \cap \{|z| \le \eps_1\}$ with nearly minimal area, small strain energy $\|e(v)\|_{L^2(B_1 \setminus K)}$, and a nearly constant nonzero rigid jump $a^+$. \textup{(a)}~Integrating $e(\hat{v})$ along antipodal rays $(\pm w, 1)$ ($w \in W$) bounds the missing-ray measure by $(4/c_1)\delta_\sigma$; Besicovitch--Federer projection nullity kills the shadow of $K_{\mathrm{unrect}}$, while Lemma~\ref{lem:antipodal} bounds steep tilts, unrectifiable mass, and multi-sheet overlaps at once. \textup{(b)}~Left: if two good points $p_1, p_2 \in S$ lay too steeply above one another, a point $q \in B_0'$ would connect crack-free downward along $w_1$ and upward along $w_2$, contradicting affine anti-concentration (Lemma~\ref{lem:affine-ac}). Right: $S$ therefore extends to a sheared Lipschitz graph $\Gamma$ separating $B_{7/16}$ with $\HH^{N-1}(\Gamma \setminus K) \le \theta$.}
+\label{fig:cone-sep}
+\end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:local-sep}]
 Decompose the Borel set $K \cap B_1 = K_{\mathrm{rect}} \sqcup K_{\mathrm{unrect}}$ into its countably $\HH^{N-1}$-rectifiable part $K_{\mathrm{rect}}$ and purely $\HH^{N-1}$-unrectifiable part $K_{\mathrm{unrect}}$ (\cite[Theorem~15.6]{Mat95}). Because $w \mapsto V_w := (w, 1)^\perp$ is a smooth diffeomorphism from $\R^{N-1}$ onto the open dense chart $\{V \in G(N, N - 1) : e_N \notin V\}$ and $\pi_w$ is linearly conjugate to orthogonal projection onto $V_w$, the Besicovitch--Federer projection theorem~\cite[Theorem~18.1(2)]{Mat95} ensures that
@@ -504,6 +462,8 @@ Setting $\gamma := 2\omega_{N-1}(\eta_1 + 2(N - 1)\sigma) + \frac{8}{c_1}\delta_
 \end{equation}
 
 \medskip\noindent\textbf{Step 3: The good set $S \subset K_{\mathrm{rect}}$ and its projection measure.}
+In Step~4 we need to rule out pairs $p_1, p_2 \in S$ that lie too steeply above one another at any vertical height $h = |z_1 - z_2| > 0$. To pass average single-hit and small-energy bounds from $p_1$ to the midpoint ball $B_0'$ of radius $\frac{\rho_0}{8} h$ at every scale $h$ at once, we remove bad directions with the Hardy--Littlewood maximal operator on $\R^{N-1}$.
+
 Set $g_w(x') := (N_w(x') - 1)_+ \mathbf{1}_{D_{1 - 2\sigma}}(x')$, and let $M_{N-1}^{\mathrm{HL}}$ be the centered Hardy--Littlewood maximal operator on $\R^{N-1}$ (evaluated over rational radii, with Weak-$(1,1)$ constant $C_{\mathrm{HL}}(N)$). Fix the explicit positive constants (depending only on $N, c_1$):
 \begin{gather}
 \theta_0 := \frac{\rho_0 \omega_N}{1000 \cdot 8^N \omega_{N-1}}, \qquad \lambda := \frac{\omega_N \rho_0^{N-1}}{1000 \cdot 2 \omega_{N-1} 8^{N-1}}, \label{eq:params1}\\
@@ -612,7 +572,7 @@ By~\eqref{eq:proj-S}, fixing $\sigma \in (0, 1/16)$ small enough first (dependin
 
 \section{Filling the Holes in All Dimensions}\label{sec:hole-filling}
 
-We now prove the $N$-dimensional hole-filling theorem, replacing the argument of~\cite{FLS25reg}, which uses Friedrich's piecewise Korn inequality~\cite{Fri18}, by a self-contained Nitsche-type pointwise symmetric-gradient reflection (cf.~\cite{Nit81}), Chambolle--Crismale $GSBD^2$ compactness~\cite{CC21}, and Theorem~\ref{thm:local-sep}.
+We now prove the $N$-dimensional hole-filling estimate (Proposition~\ref{prop:hole-filling}), replacing the two-dimensional piecewise Korn argument of~\cite{FLS25reg} with Chambolle--Crismale $GSBD^2$ compactness~\cite{CC21} and Theorem~\ref{thm:local-sep}. Before we can apply Theorem~\ref{thm:local-sep} on small balls around a blow-up limit interface $\Sigma_\infty$, we need to know that the crack converges with exact multiplicity one. Lemma~\ref{lem:nitsche} gives a Nitsche-type reflection of the symmetric gradient that builds the flat-disk competitor forcing multiplicity one.
 
 \begin{lemma}[Nitsche-type pointwise symmetric-gradient reflection, cf.~{\cite{Nit81}}]\label{lem:nitsche}
 Let $D \subset \R^{N-1}$ be open, $a \in \R$, $h > 0$, and $u \in W^{1,2}(D \times (a, a + 2h); \R^N)$. Define $\tilde{u} : D \times (a - h, a) \to \R^N$ for $x' \in D$ and $y \in (0, h)$ by
@@ -642,7 +602,7 @@ since $\partial_i \tilde{u}_N = -3\partial_i u_N(x_+) + 4\partial_i u_N(x_{++})$
 Integrating over $x' \in D$ yields~\eqref{eq:nitsche}. Replacing $x_N$ by $-x_N$ gives the symmetric reflection across $x_N = -a$ from $D \times (-a - 2h, -a)$ to $D \times (-a, -a + h)$ with the identical constant $82$.
 \end{proof}
 
-We also record a standard norm-equivalence lemma on affine maps (used in Proposition~\ref{prop:hole-filling} and Section~\ref{sec:scaling}).
+We also record a standard norm-equivalence lemma on affine maps (used in Proposition~\ref{prop:hole-filling} and Appendix~\ref{sec:scaling}).
 
 \begin{lemma}[Norm equivalence on affine maps]\label{lem:affine-norm}
 For any affine map $a(x) = A x + b$ on $\R^N$ and any measurable $U \subset B(x_0, R)$ with $|U| \ge \vartheta |B(x_0, R)|$ ($\vartheta > 0$),
@@ -808,6 +768,221 @@ P(\widetilde{Q}_k; B_1 \setminus K_k) \le C_N^{\mathrm{flat}} P(Q_k; B_1 \setmin
 By Theorem~\ref{thm:min-sep}(3), $\eta_{K_k}(0, 1) \le P(\widetilde{Q}_k; B_1 \setminus K_k) \le \frac{9\kappa}{100} < \kappa$, contradicting $\eta_{K_k}(0, 1) > \kappa$.
 \end{proof}
 
+
+\section{Joint Smallness, Initialization, and Proof of Main Results}\label{sec:main}
+
+We now close the regularity bootstrap in every dimension $N \ge 2$ by combining Proposition~\ref{prop:hole-filling} with the scaling, stopping-time, and decay estimates established in Appendices~\ref{sec:scaling} and~\ref{sec:stopping}. Given a relatively closed coral set $K$ and a minimal separating extension $E = E(x_0, r_0)$, Appendix~\ref{sec:stopping} defines the stopping-time radius $\sigma(x)$ at which either flatness $\beta_K(x, t) \le \tau$ or hole density $t^{1-N}\HH^{N-1}((E \cap B(x, t)) \setminus K) \le \tau_1$ fails, the bad region $R(x_0, r_0)$, and the \emph{normalized bad mass}
+\[
+m_K(x_0, r_0) := r_0^{1-N} \HH^{N-1}\big(K \cap R(x_0, r_0)\big).
+\]
+Appendix~\ref{sec:stopping} establishes three $N$-dimensional decay bounds: the minimality defect of $E$ (Proposition~\ref{prop:defect}), bad-mass decay
+\[
+m_K(x_0, r_0/4) \le C_{\mathrm{mass}}\big[\omega_u(x_0, r_0) + \beta_K(x_0, r_0) m_K(x_0, r_0) + \eta_K(x_0, r_0) + h(r_0)\big]
+\]
+(Proposition~\ref{prop:mass-decay}), and elastic energy decay
+\[
+\omega_u(x_0, b r_0) \le C_{\mathrm{el}} b\,\omega_u(x_0, r_0) + C_{\mathrm{el}}^b\big[\beta_K(x_0, r_0) m_K(x_0, r_0) + \eta_K(x_0, r_0) + h(r_0)\big]
+\]
+(Proposition~\ref{prop:energy-decay}). Appendix~\ref{sec:scaling} supplies $\eta_K$ scaling (Lemma~\ref{lem:eta-scale}), bilateral flatness (Lemma~\ref{lem:bilat}), and jump persistence $J_u(x_0, b r_0) \ge \frac{1}{2} b^{-1/2} J_u(x_0, r_0)$ (Proposition~\ref{prop:jump-scale}).
+
+Across the scales $b^k r_0$, these estimates close in a fixed order without circularity. Once we pick $b$ small enough that $2 b^{1/2} \le 1$ and $C_{\mathrm{el}} b \le 1/4$, the inverse jump $J_u^{-1}$ shrinks on its own, so Proposition~\ref{prop:hole-filling} keeps $\eta_K$ as small as we need; small $\eta_K$ and $h$ then bound $m_K$ and $\omega_u$, and the minimality defect contracts $\beta_K$ through~\cite[Lemma~4.1]{LL23}. We state the resulting two lemmas below and give their constant-selection proofs in Appendix~\ref{sec:stopping}.
+
+\begin{lemma}[Joint smallness at all scales]\label{lem:joint-small}
+For every $\eps_1 > 0$, there exists $\eps_2 = \eps_2(N, \C, \eps_1) \in (0, \eps_1]$ such that if $(u, K)$ is a Griffith local almost-minimizer in $\Omega \subset \R^N$ with $B(x_0, r_0) \subset \Omega$ and
+\begin{equation}\label{eq:joint-hyp}
+\beta_K(x_0, r_0) + \omega_u(x_0, r_0) + m_K(x_0, r_0) + \eta_K(x_0, r_0) + J_u(x_0, r_0)^{-1} + h(r_0) \le \eps_2,
+\end{equation}
+then for every $0 < r \le r_0$,
+\begin{equation}\label{eq:joint-conc}
+\beta_K(x_0, r) + \omega_u(x_0, r) + m_K(x_0, r) + \eta_K(x_0, r) + J_u(x_0, r)^{-1} + h(r) \le \eps_1.
+\end{equation}
+\end{lemma}
+
+\begin{lemma}[Initialization]\label{lem:init}
+For every $\eps_3 > 0$, there exist $\eps_4 = \eps_4(N, \C, \eps_3) \in (0, \eps_3]$ and $\theta = \theta(N, \C, \eps_3) \in (0, 1)$ such that if $(u, K)$ is a Griffith local almost-minimizer in $\Omega \subset \R^N$ with elasticity tensor $\C$ and gauge $h$, $x_0 \in K$, $B(x_0, r_0) \subset \Omega$, and $\beta_K(x_0, r_0) + J_u(x_0, r_0)^{-1} + h(r_0) \le \eps_4$, then
+\[
+\beta_K(x_0, \theta r_0) + \omega_u(x_0, \theta r_0) + m_K(x_0, \theta r_0) + \eta_K(x_0, \theta r_0) + J_u(x_0, \theta r_0)^{-1} + h(\theta r_0) \le \eps_3.
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By translation and rescaling $(x, u) \mapsto (x_0 + r_0 x, r_0^{-1/2} u(x_0 + r_0 x))$ (which replaces the gauge $h(t)$ by $\tilde{h}(t) := h(r_0 t) = h(r_0) t^\alpha$ while preserving $\beta_K$, $J_u$, and $\omega_u$), we assume without loss of generality that $x_0 = 0$ and $r_0 = 1$.
+
+\medskip\noindent\textbf{Step 1: Vanishing $\eta_K, m_K$ and power decay of $\omega_u$.}
+Fix $b_1 = b_1(N, \C, \alpha) \in (0, 1/2)$ with $C_{\mathrm{el}} b_1 \le b_1^\alpha / 2$. Choose $\eps_1 > 0$ smaller than $\eps_{\mathrm{Ahlf}}$, $\eps_{\mathrm{van}}$, $\eps_{\mathrm{el}}(b_1)$, $\eps_{\mathrm{flat}}$, $\eps_{\mathrm{hole}}(1/2)$, $\eps_{\mathrm{mass}}(1/2)/2$, $\eps^{\lambda=1}_{\mathrm{jump}}$, $\eps^{\gamma=1/2}_{\mathrm{jump}}$, $b_1^\alpha/(2 C_{\mathrm{el}}^{b_1})$, $\frac{1}{16}10^{-8}$, and smaller than $\eps_{\mathrm{per}}(N, \C, \alpha, D)$ from Proposition~\ref{prop:perim-c1alpha} for $D$ defined below (which depends only on $N, \C, \alpha$). Let $\eps_2$ be given by Lemma~\ref{lem:joint-small} for $\eps_1$, set $\eps_3 := \min(\eps_2/(2 C_{\mathrm{shift}}), \eps_1)$ (where $C_{\mathrm{shift}}$ combines the shifting bounds of Lemma~\ref{lem:eta-scale}, Proposition~\ref{prop:jump-scale}(2), and Lemma~\ref{lem:bad-mass-aux}(1) at radius $1/2$), and let $\eps_0 := \eps_4$, $\theta$ be given by Lemma~\ref{lem:init} for $\eps_3$.
+
+Setting $\bar{r}_0 := \theta$ and $r_2 := \bar{r}_0 / 160$, Lemma~\ref{lem:init}, shifting to every $x \in K \cap B(0, \bar{r}_0/4)$, Lemma~\ref{lem:joint-small}, and Lemma~\ref{lem:vanishing} imply that for every $x \in K \cap B(0, r_2)$ and every $0 < r \le r_2$,
+\begin{equation}\label{eq:all-small}
+m_K(x, r) = \eta_K(x, r) = 0 \quad (\text{so } K \text{ separates } B(x, r)), \qquad \beta_K(x, r) + \omega_u(x, r) + h(r) \le \eps_1,
+\end{equation}
+and by Lemma~\ref{lem:bilat}, $\beta^{\bil}_K(x, r) \le 2\beta_K(x, r) \le 2\eps_1 \le \frac{1}{8} 10^{-8}$. Applying Proposition~\ref{prop:energy-decay} with $m_K = \eta_K = 0$ gives $\omega_u(x, b_1 r) \le \frac{1}{2} b_1^\alpha \omega_u(x, r) + C_{\mathrm{el}}^{b_1} h(r)$, and induction across $b_1^k r_2$ (as in~\cite[Proposition~6.1]{LL23}) yields
+\begin{equation}\label{eq:omega-power}
+\omega_u(x, r) \le D \eps_1 \left(\frac{r}{\bar{r}_0}\right)^\alpha \qquad \forall x \in K \cap B(0, r_2), \quad \forall r \in (0, r_2],
+\end{equation}
+with $D := 160^\alpha b_1^{-(N-1+\alpha)}(1 + 2 C_{\mathrm{el}}^{b_1} b_1^{-\alpha})$ depending only on $N, \C, \alpha$.
+
+
+\medskip\noindent\textbf{Step 2: Perimeter almost-minimality and $C^{1,\alpha/2}$ regularity.}
+By~\eqref{eq:all-small}--\eqref{eq:omega-power} and Lemma~\ref{lem:bilat}, $K$ separates every small ball around every point of $K \cap B(0, r_2)$ with uniform bilateral flatness $\beta^{\bil}_K \le 2\eps_1$ and power-decaying elastic energy $\omega_u(x, r) \le D \eps_1 (r/\bar{r}_0)^\alpha$. Applying Proposition~\ref{prop:perim-c1alpha} (Appendix~\ref{app:reg-aux}) on $B(0, r_2)$ yields a uniform radius $c = c(N, \C, \alpha) := \bar{r}_0 / (1024000 U) \in (0, 1)$ such that $K \cap B(0, c)$ is a $C^{1,\alpha/2}$ graph over an optimal hyperplane $P$ through $0$, with $\Omega^+ \cap B(0, c)$ its epigraph. This proves~(1).
+
+\medskip\noindent\textbf{Step 3: Point-local upgrade to $C^{1,1/2}$ for Griffith minimizers ($h \equiv 0$).}
+If $h \equiv 0$, Step~2 shows that $K \cap B(0, c)$ is an embedded $C^{1,\gamma}$ hypersurface with $\gamma := \alpha/2 \in (0, 1/2)$, and that $\Omega^+$ satisfies the perimeter almost-minimality bound~\eqref{eq:tamanini-am} on $B(0, r_*)$ ($r_* = 64 c$). Fixing any $x_* \in K \cap B(0, c)$, Proposition~\ref{prop:c1-half-upgrade} (Appendix~\ref{app:reg-aux}) straightens $K$ near $x_*$, proves $\nabla u \in L^\infty$ up to both sides of $K$ via frozen-coefficient Campanato estimates (Lemma~\ref{lem:campanato-halfball}), upgrades the perimeter almost-minimality exponent to $\alpha = 1$, and deduces by frozen-area Campanato comparison that $K$ is a $C^{1,1/2}$ graph in a neighborhood of $x_*$. Since $x_* \in K \cap B(0, c)$ was arbitrary, $K \cap B(0, c)$ is an embedded $C^{1,1/2}$ hypersurface. This proves~(2).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:partial-reg}]
+We verify that~\eqref{eq:main-hyp} (with $h \equiv 0$) holds at $\HH^{N-1}$-a.e.\ $x_0 \in K$ for sufficiently small $r_0 > 0$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{$\beta_K(x_0, r) \to 0$:} Since $\HH^{N-1}(K \setminus J_u) = 0$ and $J_u$ is countably $\HH^{N-1}$-rectifiable~\cite[Theorem~6.2]{DM13}, at $\HH^{N-1}$-a.e.\ $x_0 \in K$ the set $K$ admits an approximate tangent hyperplane $H_{x_0} = x_0 + \nu_{x_0}^\perp$, so $\HH^{N-1}(K \cap B(x_0, r) \cap \{|(x - x_0)\cdot\nu_{x_0}| > \eps r\}) = o(r^{N-1})$ for every $\eps > 0$. By lower Ahlfors regularity~\eqref{eq:lower-ahlf} (exactly as in Step~2 of Proposition~\ref{prop:hole-filling}), $\lim_{r \to 0^+} \beta_K(x_0, r) = 0$, and the optimal unit normals satisfy $\nu(x_0, r) \to \pm \nu_{x_0}$ (so after consistent orientation, the rescaled caps $D^\pm_{\beta_K(x_0, r)}(0, 1)$ converge in $L^1(B_1)$ to $B^\pm(0, 1) := \{y \in B_1 : \pm y \cdot \nu_{x_0} > 0\}$).
+\item \emph{$\omega_u(x_0, r) \to 0$:} Since $\LL^N(K) = 0$, the finite Radon measure $|e(u)|^2 \LL^N \llcorner (\Omega \setminus K)$ is mutually singular with $\HH^{N-1} \llcorner K$, so Besicovitch differentiation~\cite[Theorem~2.22]{AFP00} gives $\lim_{r \to 0^+} \omega_u(x_0, r) = 0$ for $\HH^{N-1}$-a.e.\ $x_0 \in K$.
+\item \emph{$J_u(x_0, r) \to +\infty$:} By~\cite[Theorem~6.2]{DM13}, at $\HH^{N-1}$-a.e.\ $x_0 \in J_u$, $u$ admits distinct one-sided approximate limits $u^+(x_0) \ne u^-(x_0)$ such that $\hat{u}_r(y) := u(x_0 + r y) \to u^\pm(x_0)$ in measure on $B^\pm(0, 1)$. Setting $\hat{a}^\pm_r(y) := a^\pm_{x_0, r}(x_0 + r y)$, Korn--Poincar\'e on $D^\pm_{\beta_r}(0, 1)$ yields
+\[
+\|\hat{u}_r - \hat{a}^\pm_r\|_{L^2(D^\pm_{\beta_r}(0, 1))}^2 \le C_N \int_{D^\pm_{\beta_r}(0, 1)} |e(\hat{u}_r)|^2\,dy \le C_N r\,\omega_u(x_0, r) \longrightarrow 0.
+\]
+Since $D^\pm_{\beta_r}(0, 1) \to B^\pm(0, 1)$ in $L^1(B_1)$, we obtain $\hat{a}^\pm_r \to u^\pm(x_0)$ in measure on $B^\pm(0, 1)$. Because $\hat{a}^\pm_r$ are affine maps, convergence in measure on $B^\pm(0, 1)$ implies uniform convergence $\hat{a}^\pm_r \to u^\pm(x_0)$ on $\overline{B_1}$ (by Lemma~\ref{lem:affine-norm} on the sublevel sets $\{|\hat{a}^\pm_r - u^\pm(x_0)| \le \delta\}$). Therefore
+\[
+J_u(x_0, r) = r^{-1/2} \inf_{z \in r^{-1}(K - x_0) \cap B_1} |\hat{a}^+_r(z) - \hat{a}^-_r(z)| = \big(|u^+(x_0) - u^-(x_0)| + o(1)\big) r^{-1/2} \longrightarrow +\infty.
+\]
+\end{enumerate}
+Hence~\eqref{eq:main-hyp} holds (for $\alpha = 1/2$) at $\HH^{N-1}$-a.e.\ $x_0 \in K$ for sufficiently small $r_0 > 0$, and Theorem~\ref{thm:main}(2) implies that $K$ is locally a $C^{1,1/2}$ embedded hypersurface near every such $x_0$. Letting $K_{\mathrm{reg}} \subset K$ be the relatively open subset of points near which $K$ is a $C^{1,1/2}$ embedded hypersurface, $K_{\mathrm{sing}} := K \setminus K_{\mathrm{reg}}$ is relatively closed in $K$ and satisfies $\HH^{N-1}(K_{\mathrm{sing}}) = 0$.
+\end{proof}
+
+
+\section{Discussion}\label{sec:discussion}
+
+In this paper we have removed the \emph{a priori} separating condition from the regularity theory of Griffith minimizers in every dimension $N \ge 2$. Together with strong existence~\cite{CCI19,CC19,FLS25}, Corollary~\ref{cor:partial-reg} gives a $C^{1,1/2}$ crack almost everywhere for strong representatives of $GSBD^2(\Omega)$ local minimizers in $\R^3$ and all higher dimensions. Theorem~\ref{thm:local-sep} obtains local separation directly from directional slicing of $e(u)$, without a piecewise Korn inequality.
+
+When $h \equiv 0$, Proposition~\ref{prop:c1-half-upgrade} also gives $\nabla u \in C^{0,\gamma/2}$ up to both sides of $K \setminus K_{\mathrm{sing}}$ for every $\gamma \in (0, 1/2)$. As for the scalar Mumford--Shah functional, one expects this boundary regularity, the inner-variation equation $H_K = [\C e(u) : e(u)]^+_-$, and boundary Schauder estimates to give $C^\infty$ and real-analytic regularity of $K \setminus K_{\mathrm{sing}}$. We end with four open questions in dimensions $N \ge 3$.
+
+\subsection*{Open questions}
+
+\begin{conjecture}[Dimension reduction of the singular set in $N \ge 3$]\label{conj:sing-dim}
+Let $N \ge 3$ and let $\C$ satisfy~\eqref{eq:ellipticity}. There exists $\sigma = \sigma(N, \C) > 0$ such that for every local minimizer $u \in GSBD^2(\Omega)$ of the Griffith energy~\eqref{eq:griffith-energy} with strong representative $(u, K)$,
+\[
+\dim_{\HH}(K_{\mathrm{sing}}) \le N - 1 - \sigma.
+\]
+\end{conjecture}
+
+For $N = 2$, Friedrich, Labourie, and Stinson~\cite{FLS26} proved $\dim_{\HH}(K_{\mathrm{sing}}) < 1$ using uniform rectifiability and planar $\eps$-regularity. With Labourie's uniform rectifiability in all dimensions~\cite{Lab26} and Theorem~\ref{thm:main}, one may try to adapt their porosity argument to $N \ge 3$.
+
+\begin{conjecture}[Higher integrability of the symmetric gradient in $N \ge 3$]\label{conj:higher-int}
+Let $N \ge 3$ and let $\C$ satisfy~\eqref{eq:ellipticity}. There exists $\delta = \delta(N, \C) > 0$ such that every local minimizer $u \in GSBD^2(\Omega)$ of the Griffith energy~\eqref{eq:griffith-energy} satisfies $e(u) \in L^{2+\delta}_{\mathrm{loc}}(\Omega; \R^{N \times N}_{\sym})$.
+\end{conjecture}
+
+This is the Griffith analogue of De Giorgi's higher-integrability conjecture for the Mumford--Shah functional. For $N = 2$ it was proved in~\cite{FLS26} from $\dim_{\HH}(K_{\mathrm{sing}}) < 1$; for $N \ge 3$, both Conjecture~\ref{conj:sing-dim} and Conjecture~\ref{conj:higher-int} are open.
+
+\begin{openquestion}[Variable elasticity tensors and nonlinear energies]\label{oq:variable-C}
+Does Theorem~\ref{thm:main} extend to H\"older-continuous elasticity tensors $\C \in C^{0,\beta}(\Omega)$ or to nonlinear and cohesive fracture energies?
+\end{openquestion}
+
+Theorem~\ref{thm:local-sep} uses only $L^2$ bounds on $e(v)$ and does not use the equilibrium equation, so local separation stays the same. One would still need to freeze $\C(x)$ in the blow-up of Proposition~\ref{prop:energy-decay} and adapt the extension lemma of~\cite{LL23}.
+
+\begin{openquestion}[Regularity near three-dimensional $Y$ and $T$ minimal cones]\label{oq:YT-cones}
+In dimension $N = 3$, can a multi-sheet version of antipodal cone slicing be combined with separating $\eps$-regularity near minimal cones of type $Y$ and $T$ (anticipated in~\cite[Section~1]{LL23} and proved for the Mumford--Shah functional in~\cite{Lem11}) to give unconditional $C^{1,\gamma}$ regularity near triple and tetrahedral crack junctions?
+\end{openquestion}
+
+
+\appendix
+
+\section{Minimal Separating Extensions and Radial-Cone \texorpdfstring{$BV$}{BV} Flattening}\label{app:ext-bv}
+
+We record here the radial-cone $BV$ flattening lemma used in Section~\ref{sec:hole-filling} and Appendix~\ref{sec:scaling}, followed by the proofs of Theorem~\ref{thm:min-sep} and Lemma~\ref{lem:ext-ahlfors}.
+
+\begin{lemma}[Explicit radial-cone $BV$ flattening]\label{lem:radial-flat}
+Let $\beta \in [0, 1/8]$, let $K \subset B_1 \cap \{|x_N| \le \beta\}$ be relatively closed, and let $Q \subset B_1$ be a set of finite perimeter in $B_1$. Suppose there exist $s \in [1/2, 3/4]$ and $c \in (0, 1/4]$ with $s + c \le 1$ such that $B(p_+, c) \subset Q \cap D^+_\beta$ and $B(p_-, c) \subset (B_1 \setminus Q) \cap D^-_\beta$, where $p_\pm := \pm s e_N$. Define
+\[
+\widetilde{Q} := (Q \cup D^+_\beta) \setminus D^-_\beta.
+\]
+Then $D^+_\beta \subset \widetilde{Q} \subset B_1 \setminus D^-_\beta$ and
+\begin{equation}\label{eq:radial-flat}
+P(\widetilde{Q}; B_1 \setminus K) \le C_{\mathrm{cone}}(N, c, s)\, P(Q; B_1 \setminus K), \qquad C_{\mathrm{cone}}(N, c, s) := 1 + \frac{4 (4/c)^{N-1}}{s - 1/8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The set $\widetilde{Q}$ coincides with $Q$ on $B_1 \setminus (\overline{D^+_\beta} \cup \overline{D^-_\beta})$ and has zero perimeter inside $D^+_\beta \cup D^-_\beta$. Its only new reduced boundary inside $B_1$ lies on the flat disks $F^\pm := B_1 \cap \{x_N = \pm \beta\}$.
+\begin{itemize}
+\item If $\beta > 0$, $F^+$ and $F^-$ are disjoint: at $\HH^{N-1}$-a.e.\ $x \in (\partial^* \widetilde{Q} \setminus \partial^* Q) \cap F^+$, the lower trace satisfies $\Tr_{F^+}^{(-)}(\chi_Q)(x) = 0$ and the upper trace must also vanish (else $x \in \partial^* Q \cap F^+$), so $\Tr_{F^+}^{(+)}(\chi_{D^+_\beta \setminus Q})(x) = 1$; symmetrically on $F^-$, $\Tr_{F^-}^{(-)}(\chi_{Q \cap D^-_\beta})(x) = 1$.
+\item If $\beta = 0$, $F^+ = F^- = F := B_1 \cap \{x_N = 0\}$ coincide and $\widetilde{Q} = D^+_0$ up to an $\LL^N$-null set: at $\HH^{N-1}$-a.e.\ $x \in (\partial^* \widetilde{Q} \setminus \partial^* Q) \cap F$, the two one-sided traces of $\chi_Q$ across $F$ must agree (either both $0$, giving $\Tr_F^{(+)}(\chi_{D^+_0 \setminus Q})(x) = 1$, or both $1$, giving $\Tr_F^{(-)}(\chi_{Q \cap D^-_0})(x) = 1$).
+\end{itemize}
+In both cases ($\beta > 0$ and $\beta = 0$),
+\[
+\HH^{N-1}\big((\partial^* \widetilde{Q} \setminus \partial^* Q) \cap (F^+ \cup F^-)\big) \le \int_{F^+} \Tr_{F^+}^{(+)}(\chi_{D^+_\beta \setminus Q})\,d\HH^{N-1} + \int_{F^-} \Tr_{F^-}^{(-)}(\chi_{Q \cap D^-_\beta})\,d\HH^{N-1}.
+\]
+
+Set $u := \chi_{D^+_\beta \setminus Q} \in BV(D^+_\beta)$, which vanishes a.e.\ on $B(p_+, c) \subset D^+_\beta$. Define the affine cone map $\Phi : F^+ \times [0, t_0] \to \overline{D^+_\beta}$ by
+\[
+\Phi(y', t) := (1 - t)(y', \beta) + t p_+, \qquad t_0 := 1 - \frac{c}{4}.
+\]
+Because $D^+_\beta$ is convex, $\Phi(F^+ \times (0, t_0]) \subset D^+_\beta$. Since $|(y', \beta) - p_+| \le 2$, we have $|\partial_t \Phi| \le 2$ and $|\Phi(y', t_0) - p_+| = \frac{c}{4}|(y', \beta) - p_+| \le \frac{c}{2} < \frac{3c}{4}$, while $\det D\Phi(y', t) = (1 - t)^{N-1}(s - \beta) \ge (c/4)^{N-1}(s - \beta) > 0$ on $F^+ \times [0, t_0]$. Let $(u_j) \subset C^\infty(D^+_\beta) \cap W^{1,1}(D^+_\beta)$ approximate $u$ strictly in $BV(D^+_\beta)$ (constructed via partition-of-unity mollification as in~\cite[Theorem~3.9]{AFP00} with mollification radii $< c/4$ so that $u_j \equiv 0$ on $B(p_+, 3c/4)$ for large $j$). Then $u_j(\Phi(y', t_0)) = 0$ for every $y' \in F^+$, so the fundamental theorem of calculus along $t \in (0, t_0]$ gives, for $\HH^{N-1}$-a.e.\ $y' \in F^+$,
+\[
+|\Tr_{F^+}(u_j)(y')| \le \int_0^{t_0} |\nabla u_j(\Phi(y', t))|\,|\partial_t \Phi(y', t)|\,dt \le 2 \int_0^{t_0} |\nabla u_j(\Phi(y', t))|\,dt.
+\]
+Integrating over $y' \in F^+$ and changing variables via $\Phi$ yields
+\[
+\int_{F^+} |\Tr_{F^+}(u_j)(y')|\,d\HH^{N-1}(y') \le \frac{2 (4/c)^{N-1}}{s - \beta} \int_{D^+_\beta} |\nabla u_j(x)|\,dx.
+\]
+Passing to $j \to \infty$ by continuity of the $BV$ trace under strict convergence~\cite[Theorem~3.88]{AFP00} yields $\int_{F^+} \Tr_{F^+}^{(+)}(\chi_{D^+_\beta \setminus Q})\,d\HH^{N-1} \le \frac{2 (4/c)^{N-1}}{s - \beta} P(Q; D^+_\beta)$. The symmetric argument on $D^-_\beta$ with $p_- = -s e_N$ bounds $\int_{F^-} \Tr_{F^-}^{(-)}(\chi_{Q \cap D^-_\beta})\,d\HH^{N-1}$ by $\frac{2(4/c)^{N-1}}{s - \beta} P(Q; D^-_\beta)$. Since $K \cap (D^+_\beta \cup D^-_\beta) = \emptyset$, $\beta \le 1/8$ (so $s - \beta \ge s - 1/8 > 0$), and the part of $\partial^* Q \cap (F^+ \cup F^-)$ outside $K$ is already counted in $P(Q; B_1 \setminus K)$, adding the boundary contributions gives~\eqref{eq:radial-flat}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min-sep}]
+By scaling and translation, assume $B(x_0, r_0) = B_1$ and $\beta := \beta_K(0, 1) \le 1/2$.
+
+\emph{Proof of \textup{(1)}.} Fixing any $P_0 \in \mathcal{P}_{\mathrm{opt}}(K; 0, 1)$ and testing with a half-ball $\Omega_0$ bounded by $P_0$ shows $\mathfrak{m} \le \omega_{N-1} < \infty$. Let $(P_j, \Omega_j) \in \mathcal{O}(K; B_1)$ satisfy $P(\Omega_j; B_1 \setminus K) \to \mathfrak{m}$. For each $j$, the measure-theoretic essential boundary satisfies $\partial^e \Omega_j \cap B_1 \subset (\partial^e \Omega_j \cap (B_1 \setminus K)) \cup K$; since $\Omega_j$ has finite perimeter in $B_1 \setminus K$, $\HH^{N-1}(\partial^e \Omega_j \cap (B_1 \setminus K)) = P(\Omega_j; B_1 \setminus K) < \infty$ by~\cite[Theorem~3.61]{AFP00}, whence $\HH^{N-1}(\partial^e \Omega_j \cap B_1) \le P(\Omega_j; B_1 \setminus K) + \HH^{N-1}(K \cap B_1) < \infty$. By Federer's criterion~\cite[4.5.11]{Fed69} (see also~\cite[Theorem~3.61 and Proposition~3.62]{AFP00}), each $\Omega_j$ has finite perimeter in $B_1$ with
+\[
+P(\Omega_j; B_1) \le P(\Omega_j; B_1 \setminus K) + \HH^{N-1}(K \cap B_1) \le \omega_{N-1} + 1 + \HH^{N-1}(K \cap B_1) < \infty.
+\]
+By compactness of the oriented optimal-hyperplane set (equipping each $P \in \mathcal{P}_{\mathrm{opt}}(K; 0, 1)$ with a unit normal $\nu_P \in S^{N-1}$ labeling $D^+(P)$; reversing $\nu_P$ replaces $\Omega$ by $B_1 \setminus \Omega$ without changing $P(\Omega; B_1 \setminus K)$) and $BV(B_1)$ compactness~\cite[Theorem~12.26]{Mag12}, a subsequence satisfies $P_j \to P_* \in \mathcal{P}_{\mathrm{opt}}(K; 0, 1)$ with unit normals $\nu_j \to \nu_*$ and $\chi_{\Omega_j} \to \chi_{\Omega_*}$ in $L^1(B_1)$. Every compact subset $F \Subset D^\pm(P_*)$ is contained in $D^\pm(P_j)$ for all sufficiently large $j$, so $|F \setminus \Omega_*| = 0$ (for $F \Subset D^+(P_*)$) and $|F \cap \Omega_*| = 0$ (for $F \Subset D^-(P_*)$); exhausting $D^\pm(P_*)$ by compact subsets gives $(P_*, \Omega_*) \in \mathcal{O}(K; B_1)$ (choosing the precise representative matching $D^\pm(P_*)$ pointwise). Lower semicontinuity of perimeter in the open set $B_1 \setminus K$ yields $P(\Omega_*; B_1 \setminus K) \le \liminf_j P(\Omega_j; B_1 \setminus K) = \mathfrak{m}$. The identical argument with $P_j \equiv P$ gives existence for each fixed $P$.
+
+\emph{Proof of \textup{(2)}.} Rotate so $P = \{x_N = 0\}$, with $D^\pm = D^\pm(P)$. Fix $x \in \spt(\|D\chi_{\Omega_*}\|) \cap (B_1 \setminus K)$ and $r > 0$ with $B(x, r) \subset B_1 \setminus K$. Since $\|D\chi_{\Omega_*}\|(D^+ \cup D^-) = 0$, we have $|x_N| \le \beta$. If $\beta = 0$, then $\Omega_* = \{x_N > 0\} \cap B_1$ a.e.\ and $P(\Omega_*; B(x, r)) = \omega_{N-1} r^{N-1}$. Assume now $\beta > 0$ and consider three exhaustive regimes.
+
+\emph{Regime A ($r \ge 4\beta$).} The balls $B(x \pm \frac{5r}{8} e_N, \frac{r}{8})$ lie inside $B(x, r)$ (since $\frac{5}{8} + \frac{1}{8} = \frac{3}{4} < 1$) and inside $D^\pm$ respectively (since $\pm(x_N \pm \frac{5r}{8}) - \frac{r}{8} \ge \frac{r}{2} - \beta \ge \beta$). Thus $\min(|\Omega_* \cap B(x, r)|, |B(x, r) \setminus \Omega_*|) \ge \omega_N (r/8)^N$, and the relative isoperimetric inequality on $B(x, r)$~\cite[Proposition~12.37]{Mag12} gives $P(\Omega_*; B(x, r)) \ge c_1(N) r^{N-1}$.
+
+\emph{Regime B ($0 < r < \beta$).} Since $\diam(B(x, r)) = 2r < 2\beta = \dist(D^+, D^-)$, $B(x, r)$ meets at most one of $D^+, D^-$; by symmetry assume $B(x, r) \cap D^- = \emptyset$. Set $m(t) := |B(x, t) \setminus \Omega_*|$ for $t \in (0, r]$. Because $x \in \spt(\|D\chi_{\Omega_*}\|)$, $m(t) > 0$ for all $t > 0$. For every $t \in (0, r)$, the inward competitor $\Omega_* \cup B(x, t)$ belongs to $\mathcal{O}(K; B_1; P)$ (as $B(x, t) \cap D^- = \emptyset$ and $B(x, t) \Subset B_1 \setminus K$). By minimality of $\Omega_*$, for a.e.\ $t \in (0, r)$ (where $P(\Omega_*; \partial B(x, t)) = 0$),
+\[
+P(\Omega_*; B(x, t)) \le \HH^{N-1}(\partial B(x, t) \setminus \Omega_*) = m'(t).
+\]
+Let $t_* := \sup\{t \in (0, r] : m(t) > \frac{1}{2}|B(x, t)|\}$ (setting $t_* := 0$ if the set is empty). On $(t_*, r]$, $0 < m(t) \le \frac{1}{2}|B(x, t)|$, so the relative isoperimetric inequality on $B(x, t)$ gives $c_{\mathrm{iso}}(N) m(t)^{(N-1)/N} \le P(\Omega_*; B(x, t)) \le m'(t)$ a.e., i.e., $\frac{d}{dt}(m(t)^{1/N}) \ge c_{\mathrm{iso}}(N)/N$. Integrating from $t_*$ to $r$ and using $m(t_*) \ge \frac{1}{2}\omega_N t_*^N$ yields
+\[
+m(r)^{1/N} \ge \Big(\frac{\omega_N}{2}\Big)^{1/N} t_* + \frac{c_{\mathrm{iso}}(N)}{N} (r - t_*) \ge c_2(N) r \implies |B(x, r) \setminus \Omega_*| \ge c_2(N)^N r^N.
+\]
+Next we bound $v(r) := |\Omega_* \cap B(x, r)|$ from below. Set $d := \beta - x_N \ge 0$.
+\begin{itemize}
+\item If $d \le r/2$, then $B(x + \frac{3r}{4} e_N, \frac{r}{8}) \subset B(x, r) \cap D^+ \subset \Omega_* \cap B(x, r)$ (as $x_N + \frac{3r}{4} - \frac{r}{8} = \beta - d + \frac{5r}{8} \ge \beta + \frac{r}{8} > \beta$), so $v(r) \ge \omega_N (r/8)^N$.
+\item If $d > r/2$, then $B(x, r/2)$ is disjoint from both $D^+$ and $D^-$, so the outward competitor $\Omega_* \setminus B(x, t)$ lies in $\mathcal{O}(K; B_1; P)$ for every $t \in (0, r/2)$. Running the identical differential inequality on $v(t) = |\Omega_* \cap B(x, t)|$ over $(0, r/2)$ yields $v(r) \ge v(r/2) \ge c_2(N)^N (r/2)^N$.
+\end{itemize}
+Combining both volume lower bounds with the relative isoperimetric inequality on $B(x, r)$ gives $P(\Omega_*; B(x, r)) \ge c_3(N) r^{N-1}$.
+
+\emph{Regime C ($\beta \le r < 4\beta$).} Applying Regime B to $B(x, \beta/2) \subset B(x, r)$ gives $P(\Omega_*; B(x, r)) \ge P(\Omega_*; B(x, \beta/2)) \ge c_3(N)(\beta/2)^{N-1} \ge c_3(N) 8^{1-N} r^{N-1}$.
+
+Setting $c_{\mathrm{ext}, N} := \min(c_1(N), c_3(N) 8^{1-N}, \omega_{N-1})$ establishes~\eqref{eq:ext-lower-dens}.
+
+\emph{Proof of \textup{(3)}.} Let $(P_*, \Omega_*)$ be a global minimizer of~(1), and put $\Sigma_* := \spt(\|D\chi_{\Omega_*}\|) \cap (B_1 \setminus K)$ and $E_* := K \cup \Sigma_*$. Clearly $E_*$ is relatively closed in $B_1$, $K \subset E_*$, and $\Sigma_* \cap (D^+(P_*) \cup D^-(P_*)) = \emptyset$, so $E_* \subset \{\dist(\cdot, P_*) \le \beta_K(0, 1)\}$ and $\beta_{E_*}(0, 1) = \beta_K(0, 1)$. Moreover, $E_*$ is coral (by corality of $K$ on $K$, and by~\eqref{eq:ext-lower-dens} on $\Sigma_*$, since every $x \in \Sigma_*$ satisfies $\dist(x, K) > 0$).
+
+To show that taking the closure adds no area, let $Z := \Sigma_* \setminus \partial^* \Omega_*$. Since $\mu := \|D\chi_{\Omega_*}\| = \HH^{N-1}\llcorner \partial^* \Omega_*$ is a finite Radon measure on $B_1 \setminus K$ with $\mu(Z) = 0$, for any $\delta, \rho > 0$ choose an open set $U \subset B_1 \setminus K$ containing $Z$ with $\mu(U) < \delta$. By Vitali's covering theorem, select pairwise disjoint balls $B(x_j, r_j) \subset U$ ($x_j \in Z$, $r_j < \rho$) such that $Z \subset \bigcup_j B(x_j, 5 r_j)$. By~\eqref{eq:ext-lower-dens},
+\[
+\sum_j (5 r_j)^{N-1} \le 5^{N-1} c_{\mathrm{ext}, N}^{-1} \sum_j \mu(B(x_j, r_j)) \le 5^{N-1} c_{\mathrm{ext}, N}^{-1} \delta.
+\]
+Letting $\delta \to 0$ and $\rho \to 0$ gives $\HH^{N-1}(Z) = 0$, hence $\HH^{N-1}(E_* \setminus K) = \HH^{N-1}(\partial^* \Omega_* \cap (B_1 \setminus K)) = P(\Omega_*; B_1 \setminus K) = \mathfrak{m}$.
+
+Next, $E_*$ separates $D^+(P_*)$ from $D^-(P_*)$ in $B_1$: if a continuous path $\gamma : [0,1] \to B_1 \setminus E_*$ joined $D^+(P_*)$ to $D^-(P_*)$, then $\gamma([0,1])$ would admit a connected open neighborhood $V \Subset B_1 \setminus E_*$ on which $D\chi_{\Omega_*} = 0$, forcing $\chi_{\Omega_*}$ to be a.e.\ constant on $V$, contradicting $\chi_{\Omega_*} = 1$ a.e.\ on $V \cap D^+(P_*)$ and $\chi_{\Omega_*} = 0$ a.e.\ on $V \cap D^-(P_*)$. Thus $E_* \in \mathcal{C}_{\mathrm{sep}}(K; B_1; P_*) \subset \mathcal{C}_{\mathrm{sep}}(K; B_1)$.
+
+Conversely, let $E \in \mathcal{C}_{\mathrm{sep}}(K; B_1)$ with $\HH^{N-1}(E \setminus K) < \infty$. By definition of $\mathcal{C}_{\mathrm{sep}}(K; B_1)$, there exists an optimal hyperplane $P \in \mathcal{P}_{\mathrm{opt}}(K; 0, 1)$ such that $E \in \mathcal{C}_{\mathrm{sep}}(K; B_1; P)$. Let $\Omega^E_+$ be the connected component of $B_1 \setminus E$ containing $D^+(P)$. Because $E$ separates $D^+(P)$ from $D^-(P)$ in $B_1$, $\Omega^E_+ \in \mathcal{O}(K; B_1; P)$ and $(P, \Omega^E_+) \in \mathcal{O}(K; B_1)$. Since $\partial \Omega^E_+ \cap B_1 \subset E$ has finite $\HH^{N-1}$-measure, Federer's criterion~\cite[Proposition~3.62]{AFP00} implies that $\Omega^E_+$ has finite perimeter in $B_1$ with $\partial^* \Omega^E_+ \cap B_1 \subset E$, so
+\[
+\mathfrak{m} \le P(\Omega^E_+; B_1 \setminus K) = \HH^{N-1}\big((\partial^* \Omega^E_+ \cap B_1) \setminus K\big) \le \HH^{N-1}(E \setminus K).
+\]
+This proves~\eqref{eq:ext-equiv}. If $E \in \mathcal{C}_{\mathrm{sep}}(K; B_1)$ attains $\mathfrak{m}$, equality forces $(P, \Omega^E_+)$ to minimize~(1) (hence $\Omega^E_+$ minimizes in $\mathcal{O}(K; B_1; P)$) with $P(\Omega^E_+; B_1 \setminus K) = \mathfrak{m}$ and $\HH^{N-1}((E \setminus K) \setminus \partial^* \Omega^E_+) = 0$; corality of $E$ then yields $\|D\chi_{\Omega^E_+}\|(B(x, r)) = \HH^{N-1}(E \cap B(x, r)) > 0$ for all $x \in E \setminus K$ and $B(x, r) \subset B_1 \setminus K$, so $E \setminus K \subset \spt(\|D\chi_{\Omega^E_+}\|)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ext-ahlfors}]
+Part~(1) follows directly from Theorem~\ref{thm:min-sep}(2)--(3). For the lower bound in~(2), if $x \in K$ we apply~\eqref{eq:lower-ahlf}; if $x \in E \setminus K$ and $B(x, r/2) \cap K = \emptyset$ we apply~(1) on $B(x, r/2)$; otherwise there exists $y \in K \cap B(x, r/2)$, so $B(y, r/2) \subset B(x, r)$ and~\eqref{eq:lower-ahlf} gives $\HH^{N-1}(E \cap B(x, r)) \ge C_{\mathrm{Ahlf}}^{-1}(r/2)^{N-1}$.
+
+For the upper bound in~(2), let $P \in \mathcal{P}_{\mathrm{opt}}(K; x_0, r_0)$ be an optimal hyperplane for which $E \in \mathcal{C}_{\mathrm{sep}}(K; B(x_0, r_0); P)$ and $(P, \Omega^E_+)$ minimizes Theorem~\ref{thm:min-sep}(1). Rescale $B(x_0, r_0)$ to $B_1$ and rotate so $P = \{x_N = 0\}$, and put $S := \{y \in B_1 : |y_N| \le \beta_K(0, 1)\}$. For any $B(x, r) \subset B_1$ and a.e.\ $r' \in (0, r)$ (where $P(\Omega^E_+; \partial B(x, r')) = 0$), the set $\widetilde{\Omega} := \Omega^E_+ \cup (B(x, r') \cap S)$ lies in $\mathcal{O}(K; B_1; P)$ because $S \cap D^-(P) = \emptyset$. Minimality of $\Omega^E_+$ in $\mathcal{O}(K; B_1; P)$ yields
+\[
+\HH^{N-1}\big((E \setminus K) \cap B(x, r')\big) = P(\Omega^E_+; B(x, r') \setminus K) \le \HH^{N-1}\big(\partial(B(x, r') \cap S)\big) \le (\sigma_N + 2\omega_{N-1})(r')^{N-1}.
+\]
+(If $\beta_K(0, 1) = 0$, then $E \setminus K$ lies in the hyperplane $P$ and this bound is immediate.) Letting $r' \nearrow r$ and adding $\HH^{N-1}(K \cap B(x, r)) \le C_{\mathrm{Ahlf}} r^{N-1}$ from~\eqref{eq:energy-ahlf} yields~\eqref{eq:ext-ahlf}.
+\end{proof}
+
 \section{Flatness, Separation, Scaling of \texorpdfstring{$\eta_K$}{eta\_K}, and Jump Control in \texorpdfstring{$\R^N$}{R\^{}N}}\label{sec:scaling}
 
 We collect the $N$-dimensional geometric and rigid-motion estimates governing flatness, separation, hole scaling, and normalized jump (extending the 2D framework of~\cite{FLS25reg} to all $N \ge 2$).
@@ -907,9 +1082,11 @@ Let $\lambda > 0$ and $\gamma \in (0, 1]$. Set $\eps^\gamma_{\mathrm{jump}} := \
 Immediate from~\eqref{eq:jump-stab-scale}--\eqref{eq:jump-stab-shift} and the triangle inequality: for $y \in K \cap B(x_0, b r_0)$, $|a^+_{x_0, b r_0}(y) - a^-_{x_0, b r_0}(y)| \ge J_u(x_0, r_0) r_0^{1/2} - 2 C r_0^{1/2}\omega_u(x_0, r_0)^{\frac{1}{4(N-1)}} \ge \frac{1}{2} J_u(x_0, r_0) r_0^{1/2}$, and dividing by $(b r_0)^{1/2}$ yields~(1); identically~\eqref{eq:jump-stab-shift} yields~(2).
 \end{proof}
 
-\section{Stopping Time, Good Radii, and Competitor Transfer in \texorpdfstring{$\R^N$}{R\^{}N}}\label{sec:stopping}
+\section{Stopping Time, Good Radii, Competitor Transfer, and Decay Estimates}\label{sec:stopping}
 
-Adapting the stopping-time argument of~\cite{LL23,FLS25reg} to arbitrary dimension $N \ge 2$, let $\eps_* \in (0, 1)$ and $C_* \ge 1$ be the universal constants from Allard's theorem for minimal sets in $\R^N$ with exponent $1/2$ as stated in~\cite[Theorem~4.1]{LL23}. Fix the universal constants
+\subsection{Stopping time, good radii, and competitor transfer}
+
+Adapting the stopping-time argument of~\cite{FLS25reg,LL23} to arbitrary dimension $N \ge 2$, let $\eps_* \in (0, 1)$ and $C_* \ge 1$ be the universal constants from Allard's theorem for minimal sets in $\R^N$ with exponent $1/2$ as stated in~\cite[Theorem~4.1]{LL23}. Fix the universal constants
 \begin{gather}
 \tau := \min\!\left(\frac{\eps_*}{8},\; 10^{-10}\right), \qquad A_0 := (64 C_*)^2, \qquad U := 10^5, \qquad M := U A_0, \label{eq:stop-const1}\\
 \tau_1 := \min\!\left(\frac{c_{\mathrm{ext}, N}}{2^N},\; \omega_{N-1}\right)\tau^{N-1}, \qquad \bar{\eps}_{\mathrm{flat}} := \min\!\left(\frac{\tau}{400 M},\; \tau_1 (200 M)^{1-N}\right). \label{eq:stop-const2}
@@ -1021,9 +1198,9 @@ If $\HH^{N-1}(G \cap B(x_0, r_0)) = \infty$, \eqref{eq:comp-transfer} is trivial
 Both $G \cap \overline{B(x_0, r^*)}$ and $K \setminus B(x_0, r^*)$ are relatively closed in $\Omega$, so $\widetilde{G}$ is relatively closed in $\Omega$ and agrees with $K$ outside $\overline{B(x_0, r^*)}$. If $y \in \partial B(x_0, r^*) \setminus \widetilde{G}$, then $y \notin G \cap \partial B(x_0, r^*) = E \cap \partial B(x_0, r^*)$, so a small ball $B(y, \delta) \Subset B(x_0, r_0) \setminus (E \cup B(x_0, 9r_0/10))$ satisfies $v = u$ a.e.\ on $B(y, \delta)$, giving $\tilde{v} = u \in W^{1,2}_{\mathrm{loc}}(B(y, \delta))$. Hence $(\tilde{v}, \widetilde{G})$ is a valid competitor of $(u, K)$ in $B(x_0, \rho)$ for every $\rho \in (r^*, r_0)$. Moreover, since $\HH^{N-1}(G \cap \partial B(x_0, r^*)) = \HH^{N-1}(E \cap \partial B(x_0, r^*)) = 0$ and $K \subset E = G$ on $B(x_0, r_0) \setminus \overline{B(x_0, r^*)}$, we have $\HH^{N-1}(\widetilde{G} \cap B(x_0, r_0)) \le \HH^{N-1}(G \cap B(x_0, r_0))$. Applying~\eqref{eq:almost-min} in $B(x_0, \rho)$, letting $\rho \nearrow r_0$, using $\LL^N(E) = \LL^N(G) = 0$, and adding $\HH^{N-1}(E \setminus K) = \eta_K(x_0, r_0) r_0^{N-1}$ to both sides yields~\eqref{eq:comp-transfer}.
 \end{proof}
 
-\section{Minimality Defect, Bad-Mass Decay, and Elastic Energy Decay}\label{sec:decay}
+\subsection{Minimality defect, bad-mass decay, and elastic energy decay}\label{sec:decay}
 
-We now establish the three decay propositions in arbitrary dimension $N \ge 2$ (extending the framework of~\cite{LL23,FLS25reg}) by combining Lemma~\ref{lem:geom-fn}, Lemma~\ref{lem:good-radii}, and Lemma~\ref{lem:comp-transfer} with the $N$-dimensional Extension Lemma~\cite[Lemma~3.1]{LL23} and Allard--Labourie compactness~\cite[Lemma~4.1]{LL23}.
+We now establish the three decay propositions in arbitrary dimension $N \ge 2$ (extending the framework of~\cite{FLS25reg,LL23}) by combining Lemma~\ref{lem:geom-fn}, Lemma~\ref{lem:good-radii}, and Lemma~\ref{lem:comp-transfer} with the $N$-dimensional Extension Lemma~\cite[Lemma~3.1]{LL23} and Allard--Labourie compactness~\cite[Lemma~4.1]{LL23}.
 
 \begin{proposition}[Minimality defect of $E$ in $\R^N$]\label{prop:defect}
 Set $\kappa_0 := 10^{-6}$ and $\eps_{\mathrm{flat}} := \frac{1}{2}\bar{\eps}_{\mathrm{flat}}$. There exists $C_{\mathrm{def}} = C_{\mathrm{def}}(N, \C) \ge 1$ such that if $(u, K)$ is a Griffith local almost-minimizer in $\Omega \subset \R^N$ with elasticity tensor $\C$ and gauge $h$, and if $B(x_0, r_0) \subset \Omega$, $h(r_0) \le \eps_{\mathrm{Ahlf}}$, and $\beta_K(x_0, r_0) \le \eps_{\mathrm{flat}}$, then for every minimal separating extension $E$ of $K$ in $B(x_0, r_0)$ and every deformation competitor $L = f(E)$ of $E$ in $B(x_0, \kappa_0 r_0)$ (\cite[Definition~4.1]{LL23}),
@@ -1064,7 +1241,7 @@ m_K(x_0, r_0/4) \le C \left(r_0^{1-N} \sum_{i \in I_1} (r_i^\sigma)^{N-1} + \eta
 \end{lemma}
 
 \begin{proof}
-(1) Setting $r_0^x := \max(r, r_0/10)$ (so $B(x, r_0^x) \subset B(x_0, r_0)$ and $\beta_E(x, t) \le \frac{2r_0}{t}\beta_K(x_0, r_0) \le 1/8$ for all $t \in [r, r_0^x]$), Lemma~\ref{lem:eta-scale} and the choice of $\eps^{(0)}_{\mathrm{mass}}(N, \gamma)$ give $\beta_K(x, r) + \eta_K(x, r) \le \bar{\eps}_{\mathrm{flat}}$. Split $R(x, r) = R_1(x, r) \cup R_2(x, r)$ into flatness-stopped and separation-stopped balls for $F = E(x, r)$ (using the sequence-below-$\sigma$ classification of Section~\ref{sec:stopping}). Since flatness stopping depends only on $K$ and $r \le r_0$, $R_1(x, r) \subset R(x_0, r_0) \cap B(x, r)$. On $R_2(x, r)$, Vitali covering by disjoint $B(z_j, M\sigma_F(z_j))$ together with~\eqref{eq:lower-ahlf} and Lemma~\ref{lem:eta-scale} gives
+(1) Setting $r_0^x := \max(r, r_0/10)$ (so $B(x, r_0^x) \subset B(x_0, r_0)$ and $\beta_E(x, t) \le \frac{2r_0}{t}\beta_K(x_0, r_0) \le 1/8$ for all $t \in [r, r_0^x]$), Lemma~\ref{lem:eta-scale} and the choice of $\eps^{(0)}_{\mathrm{mass}}(N, \gamma)$ give $\beta_K(x, r) + \eta_K(x, r) \le \bar{\eps}_{\mathrm{flat}}$. Split $R(x, r) = R_1(x, r) \cup R_2(x, r)$ into flatness-stopped and separation-stopped balls for $F = E(x, r)$ (using the sequence-below-$\sigma$ classification of Appendix~\ref{sec:stopping}). Since flatness stopping depends only on $K$ and $r \le r_0$, $R_1(x, r) \subset R(x_0, r_0) \cap B(x, r)$. On $R_2(x, r)$, Vitali covering by disjoint $B(z_j, M\sigma_F(z_j))$ together with~\eqref{eq:lower-ahlf} and Lemma~\ref{lem:eta-scale} gives
 \begin{align*}
 \HH^{N-1}(K \cap R_2(x, r))
 &\le C_{\mathrm{Ahlf}} \sum_j (4 M \sigma_F(z_j))^{N-1} \\
@@ -1138,22 +1315,9 @@ Since $|\rho_n - \rho_\infty| < a$ for all large $n$, we have $B_{\rho_n} \setmi
 Let $S_a := (\overline{B_{\rho_\infty + a}} \cap \{|x_N| \le 2a\}) \setminus T_a'$. For every $x \in B_1 \setminus \partial B_{\rho_\infty}$, we have $\mathbf{1}_{S_a}(x) = 0$ for all sufficiently small $a > 0$ (if $|x| > \rho_\infty$, take $a < |x| - \rho_\infty$; if $|x| < \rho_\infty$ and $x_N \ne 0$, take $a < |x_N|/2$; if $|x| < \rho_\infty$ and $x_N = 0$, then $x \in T_a'$ for $a < (\rho_\infty - |x|)/3$). Since $\mu(B_1) < \infty$, dominated convergence yields $\limsup_{a \to 0^+} \mu(S_a) \le \mu(\partial B_{\rho_\infty})$, while the nested sets $\overline{B_{\rho_\infty + a}} \setminus B_{\rho_\infty - 3a}$ decrease to $\partial B_{\rho_\infty}$. Letting $a \to 0^+$ therefore gives $\mu(P_0 \cap B_{\rho_\infty}) \le 2 C(N, \C)\,\mu(\partial B_{\rho_\infty}) \le 2 C(N, \C)\eps$. Letting $\eps \to 0$ gives $\mu(P_0 \cap B_{1/2}) = 0$, hence $\lim_{n \to \infty} \int_{B_b \setminus K_n} |e(\tilde{u}_n)|^2\,dx = \int_{B_b \setminus P_0} |e(u)|^2\,dx \le C_1(N, \C)\omega_N b^N$, contradicting $> C_{\mathrm{el}} b^N$ once $C_{\mathrm{el}} > C_1(N, \C)\omega_N$.
 \end{proof}
 
-\section{Joint Smallness, Initialization, and Proof of Main Results}\label{sec:main}
+\subsection{Proofs of joint smallness and initialization}
 
-Adapting the joint-smallness and initialization scheme of~\cite{FLS25reg} to arbitrary dimension $N \ge 2$ (replacing the 2D $\beta \le C\sqrt{\lambda}$ estimate by Proposition~\ref{prop:defect} and~\cite[Lemma~4.1]{LL23}), we now prove Theorem~\ref{thm:main} and Corollary~\ref{cor:partial-reg}.
-
-\begin{lemma}[Joint smallness at all scales]\label{lem:joint-small}
-For every $\eps_1 > 0$, there exists $\eps_2 = \eps_2(N, \C, \eps_1) \in (0, \eps_1]$ such that if $(u, K)$ is a Griffith local almost-minimizer in $\Omega \subset \R^N$ with $B(x_0, r_0) \subset \Omega$ and
-\begin{equation}\label{eq:joint-hyp}
-\beta_K(x_0, r_0) + \omega_u(x_0, r_0) + m_K(x_0, r_0) + \eta_K(x_0, r_0) + J_u(x_0, r_0)^{-1} + h(r_0) \le \eps_2,
-\end{equation}
-then for every $0 < r \le r_0$,
-\begin{equation}\label{eq:joint-conc}
-\beta_K(x_0, r) + \omega_u(x_0, r) + m_K(x_0, r) + \eta_K(x_0, r) + J_u(x_0, r)^{-1} + h(r) \le \eps_1.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
+\begin{proof}[Proof of Lemma~\ref{lem:joint-small}]
 We fix the constants in the order $b \to \eps^* \to \delta_1 \to \lambda_{\mathrm{LL}} \to \delta_2 \to \delta_3 \to \delta_4 \to \kappa_{\mathrm{hole}} \to \delta_5$:
 \begin{enumerate}[label=\textup{(\arabic*)}]
 \item Fix $b = b(N, \C) \in (0, 1)$ with $b \le \kappa_0/2 = \frac{1}{2}10^{-6}$, $8 C_* \kappa_0^{-3/2} \sqrt{b} \le 1$, $C_{\mathrm{el}} b \le 1/4$, and $2 b^{1/2} \le 1$.
@@ -1198,14 +1362,7 @@ Since $E$ separates $B(x_0, \kappa_0 r_0)$ (Lemma~\ref{lem:sep-small}(1)) and $\
 Iterating across $b^k r_0$ ($k \ge 0$) and interpolating to every $r \in [b^{k+1} r_0, b^k r_0]$ via the scaling bounds (Lemma~\ref{lem:eta-scale}, Proposition~\ref{prop:jump-scale}, and Lemma~\ref{lem:bad-mass-aux}(1) at $\gamma = b$ on the full interval $[b, 1]$) yields~\eqref{eq:joint-conc} by our choice of $\delta_1$ in~(3) with $\eps_2 := \delta_5$.
 \end{proof}
 
-\begin{lemma}[Initialization]\label{lem:init}
-For every $\eps_3 > 0$, there exist $\eps_4 = \eps_4(N, \C, \eps_3) \in (0, \eps_3]$ and $\theta = \theta(N, \C, \eps_3) \in (0, 1)$ such that if $(u, K)$ is a Griffith local almost-minimizer in $\Omega \subset \R^N$ with elasticity tensor $\C$ and gauge $h$, $x_0 \in K$, $B(x_0, r_0) \subset \Omega$, and $\beta_K(x_0, r_0) + J_u(x_0, r_0)^{-1} + h(r_0) \le \eps_4$, then
-\[
-\beta_K(x_0, \theta r_0) + \omega_u(x_0, \theta r_0) + m_K(x_0, \theta r_0) + \eta_K(x_0, \theta r_0) + J_u(x_0, \theta r_0)^{-1} + h(\theta r_0) \le \eps_3.
-\]
-\end{lemma}
-
-\begin{proof}
+\begin{proof}[Proof of Lemma~\ref{lem:init}]
 Set $\delta_1 := \min(1, \eps_3/6)$, choose $\delta_2 \in (0, \delta_1]$ small enough (depending only on $N, \C, \delta_1$), and put $b := \frac{1}{2}\delta_2 C_{\mathrm{el}}^{-1}\bar{C}_{\mathrm{Ahlf}}^{-1}$ and $\theta := b/4$. Fix $\lambda = \lambda(N, \C) \ge 1$ large enough that $\eps^\lambda_{\mathrm{jump}} \ge \bar{C}_{\mathrm{Ahlf}}$. Choose $\delta_3 > 0$ small enough depending on $N, \C, \delta_2$, and then choose $\eps_4 > 0$ small enough depending on $N, \C, \delta_2, \delta_3$ so that
 \begin{multline*}
 \eps_4 \le \min\!\Big(1/\lambda,\, \eps_{\mathrm{Ahlf}},\, \eps_{\mathrm{hole}}(b),\, \eps_{\mathrm{el}}(b),\, \eps^{\gamma=\theta}_{\mathrm{jump}},\\
@@ -1224,33 +1381,46 @@ also $\beta_K(x_0, b r_0) \le b^{-1}\eps_4 \le \frac{1}{4}\min(\delta_2, \eps_{\
 \end{enumerate}
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-By translation and rescaling $(x, u) \mapsto (x_0 + r_0 x, r_0^{-1/2} u(x_0 + r_0 x))$ (which replaces the gauge $h(t)$ by $\tilde{h}(t) := h(r_0 t) = h(r_0) t^\alpha$ while preserving $\beta_K$, $J_u$, and $\omega_u$), we assume without loss of generality that $x_0 = 0$ and $r_0 = 1$.
+\section{Perimeter Almost-Minimality and Boundary Campanato Regularity}\label{app:reg-aux}
 
-\medskip\noindent\textbf{Step 1: Vanishing $\eta_K, m_K$ and power decay of $\omega_u$.}
-Fix $b_1 = b_1(N, \C, \alpha) \in (0, 1/2)$ with $C_{\mathrm{el}} b_1 \le b_1^\alpha / 2$. Choose $\eps_1 > 0$ smaller than $\eps_{\mathrm{Ahlf}}$, $\eps_{\mathrm{van}}$, $\eps_{\mathrm{el}}(b_1)$, $\eps_{\mathrm{flat}}$, $\eps_{\mathrm{hole}}(1/2)$, $\eps_{\mathrm{mass}}(1/2)/2$, $\eps^{\lambda=1}_{\mathrm{jump}}$, $\eps^{\gamma=1/2}_{\mathrm{jump}}$, $b_1^\alpha/(2 C_{\mathrm{el}}^{b_1})$, $\frac{1}{16}10^{-8}$, and small enough for Step~2 below (depending only on $N, \C, \alpha$). Let $\eps_2$ be given by Lemma~\ref{lem:joint-small} for $\eps_1$, set $\eps_3 := \min(\eps_2/(2 C_{\mathrm{shift}}), \eps_1)$ (where $C_{\mathrm{shift}}$ combines the shifting bounds of Lemma~\ref{lem:eta-scale}, Proposition~\ref{prop:jump-scale}(2), and Lemma~\ref{lem:bad-mass-aux}(1) at radius $1/2$), and let $\eps_0 := \eps_4$, $\theta$ be given by Lemma~\ref{lem:init} for $\eps_3$.
+We gather here the self-contained regularity proofs invoked in Steps~2 and~3 of Theorem~\ref{thm:main}: passage from separating power-decaying energy to $C^{1,\alpha/2}$ graph regularity (Proposition~\ref{prop:perim-c1alpha} and Lemma~\ref{lem:height-bound}), the frozen-coefficient half-ball Campanato gradient estimate (Lemma~\ref{lem:campanato-halfball}), and the point-local $C^{1,1/2}$ upgrade when $h \equiv 0$ (Proposition~\ref{prop:c1-half-upgrade}).
 
-Setting $\bar{r}_0 := \theta$ and $r_2 := \bar{r}_0 / 160$, Lemma~\ref{lem:init}, shifting to every $x \in K \cap B(0, \bar{r}_0/4)$, Lemma~\ref{lem:joint-small}, and Lemma~\ref{lem:vanishing} imply that for every $x \in K \cap B(0, r_2)$ and every $0 < r \le r_2$,
-\begin{equation}\label{eq:all-small}
-m_K(x, r) = \eta_K(x, r) = 0 \quad (\text{so } K \text{ separates } B(x, r)), \qquad \beta_K(x, r) + \omega_u(x, r) + h(r) \le \eps_1,
-\end{equation}
-and by Lemma~\ref{lem:bilat}, $\beta^{\bil}_K(x, r) \le 2\beta_K(x, r) \le 2\eps_1 \le \frac{1}{8} 10^{-8}$. Applying Proposition~\ref{prop:energy-decay} with $m_K = \eta_K = 0$ gives $\omega_u(x, b_1 r) \le \frac{1}{2} b_1^\alpha \omega_u(x, r) + C_{\mathrm{el}}^{b_1} h(r)$, and induction across $b_1^k r_2$ (as in~\cite[Proposition~6.1]{LL23}) yields
-\begin{equation}\label{eq:omega-power}
-\omega_u(x, r) \le D \eps_1 \left(\frac{r}{\bar{r}_0}\right)^\alpha \qquad \forall x \in K \cap B(0, r_2), \quad \forall r \in (0, r_2],
-\end{equation}
-with $D := 160^\alpha b_1^{-(N-1+\alpha)}(1 + 2 C_{\mathrm{el}}^{b_1} b_1^{-\alpha})$ depending only on $N, \C, \alpha$.
+\begin{lemma}[$BV$-compactness height bound for flat two-phase sets]\label{lem:height-bound}
+Let $N \ge 2$, $c_{\mathrm{vol}} > 0$, and $C_{\mathrm{Ahlf}} \ge 1$. For a set $E$ of finite perimeter in the cylinder $C_{e_N}(0, 3) := D_3 \times (-3, 3)$ with measure-theoretic inner unit normal $\nu_E$ ($D\chi_E = \nu_E \HH^{N-1}\llcorner \partial^* E$), set
+\[
+\mathrm{Exc}_{e_N}(E, 0, 3) := 3^{1-N} \frac{1}{2} \int_{\partial^* E \cap C_{e_N}(0, 3)} |\nu_E - e_N|^2\,d\HH^{N-1}.
+\]
+There exists $\eps_{\mathrm{ht}} = \eps_{\mathrm{ht}}(N, c_{\mathrm{vol}}, C_{\mathrm{Ahlf}}) > 0$ such that if $0 \in \spt(\|D\chi_E\|)$,
+\[
+|E \cap B(z, \rho)| \ge c_{\mathrm{vol}} \rho^N, \qquad |B(z, \rho) \setminus E| \ge c_{\mathrm{vol}} \rho^N, \qquad P(E; B(z, \rho)) \le C_{\mathrm{Ahlf}} \rho^{N-1}
+\]
+for all $z \in \spt(\|D\chi_E\|) \cap C_{e_N}(0, 3)$ and $B(z, \rho) \subset C_{e_N}(0, 3)$, and $\mathrm{Exc}_{e_N}(E, 0, 3) \le \eps_{\mathrm{ht}}$, then every $y \in \spt(\|D\chi_E\|) \cap C_{e_N}(0, 3/2)$ satisfies $|y_N| \le \frac{3}{20}$.
+\end{lemma}
 
-\medskip\noindent\textbf{Step 2: Direct perimeter almost-minimality and $C^{1,\alpha/2}$ regularity in all dimensions.}
-Let $\Omega^+$ and $\Omega^-$ be the connected components of $B(0, r_2) \setminus K$ containing the polar caps $D^\pm_{2\eps_1 r_2}(0, r_2)$. Because $\beta^{\bil}_K(x, r) \le 2\eps_1$ for all $x \in K \cap B(0, r_2)$ and $0 < r \le r_2$, the constant geometric function $\delta \equiv 0$ (with tolerance $\tau_{\mathrm{LL}} := 16\eps_1 \le 10^{-8}$, matching~\cite[Definition~2.4 \& (3.2)]{LL23}) has empty tube $W = \emptyset$, so~\cite[Lemma~3.3(iii)]{LL23} (whose polar caps of thickness $\tau_{\mathrm{LL}} U r$ lie inside and intersect the larger crack-free caps of thickness $2\eps_1 r$, identifying the two components consistently across any optimal hyperplane choice via~\cite[Remark~2.8]{LL23}) yields two consequences: (a) $B(0, r_2/2) \setminus K = (\Omega^+ \cup \Omega^-) \cap B(0, r_2/2)$, and (b) at every $x \in K \cap B(0, r_2/2)$ and every $r \in (0, r_2/4]$, opposite polar caps of $B(x, r)$ lie in $\Omega^+$ and $\Omega^-$, so both $\Omega^+$ and $B(0, r_2/2) \setminus \Omega^+$ have uniform positive lower Lebesgue density $c_{\mathrm{vol}}(N) > 0$ at $x$, hence $K \cap B(0, r_2/2) \subset \partial^e \Omega^+ \cap B(0, r_2/2)$. Since $\partial \Omega^+ \cap B(0, r_2/2) \subset K$ has finite $\HH^{N-1}$-measure, \cite[Theorem~3.61 \& Proposition~3.62]{AFP00} imply that $\Omega^+$ has finite perimeter in $B(0, r_2/2)$, $\HH^{N-1}((K \setminus \partial^* \Omega^+) \cap B(0, r_2/2)) = 0$, $K \cap B(0, r_2/2) = \spt(\|D\chi_{\Omega^+}\|) \cap B(0, r_2/2)$, and
+\begin{proof}
+Suppose for contradiction that no such threshold $\eps_{\mathrm{ht}}$ exists. Then there would be sets of finite perimeter $E_k$ in $C_{e_N}(0, 3)$ satisfying the uniform two-phase volume density bounds $|E_k \cap B(z, \rho)|, |B(z, \rho) \setminus E_k| \ge c_{\mathrm{vol}} \rho^N$ for every $z \in \spt(\|D\chi_{E_k}\|) \cap C_{e_N}(0, 3)$ and $B(z, \rho) \subset C_{e_N}(0, 3)$ together with uniform upper perimeter bounds $P(E_k; B(z, \rho)) \le C_{\mathrm{Ahlf}} \rho^{N-1}$, such that $0 \in \spt(\|D\chi_{E_k}\|)$, $\mathrm{Exc}_{e_N}(E_k, 0, 3) \to 0$, and yet there exist $y_k \in \spt(\|D\chi_{E_k}\|) \cap C_{e_N}(0, 3/2)$ with $|(y_k)_N| > \frac{3}{20}$. By $BV$ compactness~\cite[Theorem~12.26]{Mag12} on an exhaustion $U_m \Subset C_{e_N}(0, 3)$ (together with dominated convergence in $L^1(C_{e_N}(0, 3))$), along a subsequence $\chi_{E_k} \to \chi_{E_\infty}$ in $L^1(C_{e_N}(0, 3))$ and $y_k \to y_\infty \in \overline{C_{e_N}(0, 3/2)}$ with $|(y_\infty)_N| \ge \frac{3}{20}$. Lower semicontinuity of $\int_{U_m} (1 - \nu_{E_k}\cdot e_N)\,d\|D\chi_{E_k}\|$ (since $\mathrm{Exc}_{e_N}(E_k, 0, 3) \to 0$) on each $U_m$ forces $D\chi_{E_\infty} = e_N \|D\chi_{E_\infty}\|$ on $C_{e_N}(0, 3)$, so $\chi_{E_\infty}$ depends only on $x_N$ and is non-decreasing in $x_N$; since $0 \in \spt(\|D\chi_{E_k}\|)$ has uniform two-phase density $c_{\mathrm{vol}}$ on every ball $B_\rho$, $E_\infty$ cannot be constant and its sole jump hyperplane must be $\{x_N = 0\}$, i.e., $E_\infty = \{x_N > 0\} \cap C_{e_N}(0, 3)$ a.e. However, $B(y_\infty, 1/20) \Subset C_{e_N}(0, 3) \setminus \{x_N = 0\}$ lies strictly inside one phase of $E_\infty$, contradicting the uniform two-phase volume density $c_{\mathrm{vol}}$ on $B(y_k, 1/40) \subset B(y_\infty, 1/20)$ for large $k$.
+\end{proof}
+
+\begin{proposition}[Perimeter almost-minimality and $C^{1,\alpha/2}$ graph regularity]\label{prop:perim-c1alpha}
+Let $N \ge 2$, $\alpha \in (0, 1)$, $D \ge 1$, and let $\C$ satisfy~\eqref{eq:ellipticity}. There exists $\eps_{\mathrm{per}} = \eps_{\mathrm{per}}(N, \C, \alpha, D) \in (0, \min(\eps_{\mathrm{Ahlf}}, \frac{1}{16}10^{-8})]$ such that if $(u, K)$ is a Griffith local almost-minimizer in $B_1$ with elasticity tensor $\C$, gauge $h(t) = h(1)t^\alpha$, and $0 \in K$, and if $\bar{r}_0 \in (0, 1)$, $r_2 = \bar{r}_0 / 160$, and $\eps_1 \in (0, \eps_{\mathrm{per}}]$ satisfy~\eqref{eq:all-small}--\eqref{eq:omega-power} together with $\beta^{\bil}_K(x, r) \le 2\eps_1$ for all $x \in K \cap B(0, r_2)$ and $0 < r \le r_2$, then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the upper connected component $\Omega^+$ of $B(0, r_2) \setminus K$ containing $D^+_{2\eps_1 r_2}(0, r_2)$ has finite perimeter in $B(0, r_2/2)$ with
 \begin{equation}\label{eq:perim-eq-K}
-P(\Omega^+; V) = \HH^{N-1}(K \cap V) \qquad \text{for every open } V \subset B(0, r_2/2).
+P(\Omega^+; V) = \HH^{N-1}(K \cap V) \qquad \text{for every open } V \subset B(0, r_2/2),
 \end{equation}
-
-Set $r_* := r_2 / (100 U) = \bar{r}_0 / (16000 U)$. We prove that $\Omega^+$ is a perimeter almost-minimizer in $B(0, r_*)$: for every ball $B(z, r) \subset B(0, r_*)$ and every measurable set $F \subset \R^N$ with $F \triangle \Omega^+ \Subset B(z, r)$,
+and is a perimeter almost-minimizer in $B(0, r_*)$, where $r_* := r_2 / (100 U) = \bar{r}_0 / (16000 U)$: for every ball $B(z, r) \subset B(0, r_*)$ and every measurable set $F \subset \R^N$ with $F \triangle \Omega^+ \Subset B(z, r)$,
 \begin{equation}\label{eq:tamanini-am}
-P(\Omega^+; B(z, r)) \le P(F; B(z, r)) + \Lambda r^{N-1+\alpha}, \qquad \Lambda := C_1(N, \C, \alpha) U^{N-1+\alpha} \eps_1 \bar{r}_0^{-\alpha},
+P(\Omega^+; B(z, r)) \le P(F; B(z, r)) + \Lambda r^{N-1+\alpha}, \qquad \Lambda := C_1(N, \C, \alpha, D) U^{N-1+\alpha} \eps_1 \bar{r}_0^{-\alpha},
 \end{equation}
-where $C_1(N, \C, \alpha) := 2 C_0 C_N D \cdot 48^{N-1+\alpha} + 32^{N-1+\alpha}$. If $B(z, r) \cap K = \emptyset$, then $\Omega^+$ is constant on $B(z, r)$, so $P(\Omega^+; B(z, r)) = 0 \le P(F; B(z, r))$ trivially; likewise~\eqref{eq:tamanini-am} is trivial if $P(F; B(z, r)) = \infty$. Assume now $B(z, r) \cap K \ne \emptyset$ and $P(F; B(z, r)) < \infty$, and pick $x \in K \cap B(z, r)$, so $B(z, 2r) \subset B(x, 4r)$. Set $R := 48 U r$ and $\rho_{\mathrm{ext}} := 32 U r$ (noting $B(x, R) \Subset B(0, r_2/2)$ since $r \le r_*$ and $|x| + R < r_* + 48 U r_* < 0.49 r_2 < r_2/2$). Let $\Omega^\pm_x$ be the connected components of $B(x, R) \setminus K$ containing the polar caps of $B(x, R)$; because both $\Omega^+$ and $\Omega^-$ meet arbitrarily small balls around $x \in K$ while $\Omega^\pm_x$ exhaust $B(x, \rho_{\mathrm{ext}}) \setminus K$ (by~\cite[Lemma~3.3(iii)]{LL23} with $\delta \equiv 0$), the two local components carry distinct global labels, so we may orient them with $\Omega^\pm_x \cap B(x, \rho_{\mathrm{ext}}) = \Omega^\pm \cap B(x, \rho_{\mathrm{ext}})$. Define the $1$-Lipschitz geometric function $\delta_1(w) := \max(8 U r - |w - x|, 0)$ on $K \cap \overline{B(x, 3R/4)}$ (tolerance $\tau_{\mathrm{LL}} = 16\eps_1 \le 10^{-8}$). Because $\delta_1 \equiv 0$ outside $B(x, 8 U r)$, we have $B(x, 8 U r + 50\cdot 8r) \Subset B(x, \rho_{\mathrm{ext}})$, so the wall set $Z_{\delta_1} = \emptyset$ is empty, while $W(\delta_1) \supset B(x, \delta_1(x)/U) = B(x, 8r) \supset B(z, 2r)$ and $W_{10}(\delta_1) \Subset B(x, \rho_{\mathrm{ext}})$. Applying~\cite[Lemma~3.1 \& Remark~3.1]{LL23} on $B(x, R)$ with $\delta_1$ and $\rho_{\mathrm{ext}}$ produces $v_\pm \in LD_{\mathrm{loc}}(\Omega^\pm_x \cup W(\delta_1))$ such that $v_\pm = u$ on $\Omega^\pm_x \setminus B(x, 9 U r)$ and
+where $C_1(N, \C, \alpha, D) := 2 C_0 C_N D \cdot 48^{N-1+\alpha} + 32^{N-1+\alpha}$;
+\item $K \cap B(0, c)$ is a $C^{1,\alpha/2}$ graph over an optimal hyperplane $P$ for $\beta_K(0, r_*)$, where $c := r_*/64 = \bar{r}_0 / (1024000 U)$, with $\Omega^+ \cap B(0, c)$ its epigraph.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\Omega^+$ and $\Omega^-$ be the connected components of $B(0, r_2) \setminus K$ containing the polar caps $D^\pm_{2\eps_1 r_2}(0, r_2)$. Because $\beta^{\bil}_K(x, r) \le 2\eps_1$ for all $x \in K \cap B(0, r_2)$ and $0 < r \le r_2$, the constant geometric function $\delta \equiv 0$ (with tolerance $\tau_{\mathrm{LL}} := 16\eps_1 \le 10^{-8}$, matching~\cite[Definition~2.4 \& (3.2)]{LL23}) has empty tube $W = \emptyset$, so~\cite[Lemma~3.3(iii)]{LL23} (whose polar caps of thickness $\tau_{\mathrm{LL}} U r$ lie inside and intersect the larger crack-free caps of thickness $2\eps_1 r$, identifying the two components consistently across any optimal hyperplane choice via~\cite[Remark~2.8]{LL23}) yields two consequences: (a) $B(0, r_2/2) \setminus K = (\Omega^+ \cup \Omega^-) \cap B(0, r_2/2)$, and (b) at every $x \in K \cap B(0, r_2/2)$ and every $r \in (0, r_2/4]$, opposite polar caps of $B(x, r)$ lie in $\Omega^+$ and $\Omega^-$, so both $\Omega^+$ and $B(0, r_2/2) \setminus \Omega^+$ have uniform positive lower Lebesgue density $c_{\mathrm{vol}}(N) > 0$ at $x$, hence $K \cap B(0, r_2/2) \subset \partial^e \Omega^+ \cap B(0, r_2/2)$. Since $\partial \Omega^+ \cap B(0, r_2/2) \subset K$ has finite $\HH^{N-1}$-measure, \cite[Theorem~3.61 \& Proposition~3.62]{AFP00} imply that $\Omega^+$ has finite perimeter in $B(0, r_2/2)$, $\HH^{N-1}((K \setminus \partial^* \Omega^+) \cap B(0, r_2/2)) = 0$, $K \cap B(0, r_2/2) = \spt(\|D\chi_{\Omega^+}\|) \cap B(0, r_2/2)$, so~\eqref{eq:perim-eq-K} holds.
+
+Set $r_* := r_2 / (100 U) = \bar{r}_0 / (16000 U)$. We now verify~\eqref{eq:tamanini-am} on $B(0, r_*)$. If $B(z, r) \cap K = \emptyset$, then $\Omega^+$ is constant on $B(z, r)$, so $P(\Omega^+; B(z, r)) = 0 \le P(F; B(z, r))$ trivially; likewise~\eqref{eq:tamanini-am} is trivial if $P(F; B(z, r)) = \infty$. Assume now $B(z, r) \cap K \ne \emptyset$ and $P(F; B(z, r)) < \infty$, and pick $x \in K \cap B(z, r)$, so $B(z, 2r) \subset B(x, 4r)$. Set $R := 48 U r$ and $\rho_{\mathrm{ext}} := 32 U r$ (noting $B(x, R) \Subset B(0, r_2/2)$ since $r \le r_*$ and $|x| + R < r_* + 48 U r_* < 0.49 r_2 < r_2/2$). Let $\Omega^\pm_x$ be the connected components of $B(x, R) \setminus K$ containing the polar caps of $B(x, R)$; because both $\Omega^+$ and $\Omega^-$ meet arbitrarily small balls around $x \in K$ while $\Omega^\pm_x$ exhaust $B(x, \rho_{\mathrm{ext}}) \setminus K$ (by~\cite[Lemma~3.3(iii)]{LL23} with $\delta \equiv 0$), the two local components carry distinct global labels, so we may orient them with $\Omega^\pm_x \cap B(x, \rho_{\mathrm{ext}}) = \Omega^\pm \cap B(x, \rho_{\mathrm{ext}})$. Define the $1$-Lipschitz geometric function $\delta_1(w) := \max(8 U r - |w - x|, 0)$ on $K \cap \overline{B(x, 3R/4)}$ (tolerance $\tau_{\mathrm{LL}} = 16\eps_1 \le 10^{-8}$). Because $\delta_1 \equiv 0$ outside $B(x, 8 U r)$, we have $B(x, 8 U r + 50\cdot 8r) \Subset B(x, \rho_{\mathrm{ext}})$, so the wall set $Z_{\delta_1} = \emptyset$ is empty, while $W(\delta_1) \supset B(x, \delta_1(x)/U) = B(x, 8r) \supset B(z, 2r)$ and $W_{10}(\delta_1) \Subset B(x, \rho_{\mathrm{ext}})$. Applying~\cite[Lemma~3.1 \& Remark~3.1]{LL23} on $B(x, R)$ with $\delta_1$ and $\rho_{\mathrm{ext}}$ produces $v_\pm \in LD_{\mathrm{loc}}(\Omega^\pm_x \cup W(\delta_1))$ such that $v_\pm = u$ on $\Omega^\pm_x \setminus B(x, 9 U r)$ and
 \[
 \int_{\Omega^\pm_x \cup W(\delta_1)} |e(v_\pm)|^2\,dw \le C_N \int_{B(x, R) \setminus K} |e(u)|^2\,dw \le C_N \omega_u(x, R) R^{N-1}.
 \]
@@ -1271,7 +1441,7 @@ Letting $j \to \infty$ (using $P(F_j; B(z, s)) \to P(F; B(z, s))$ since $P(F; \p
 
 Rescale $B(0, r_*)$ to $B_1$, rotating so that an optimal hyperplane $P$ for $\beta_K(0, r_*)$ is $\{x_N = 0\}$ with unit normal $e_N$ oriented toward $\Omega^+$ (so $\widetilde{\Omega}^+ := r_*^{-1}\Omega^+$ contains $D^+_{2\eps_1}(0, 1)$ and $\widetilde{\Omega}^- := r_*^{-1}\Omega^-$ contains $D^-_{2\eps_1}(0, 1)$), and set $\widetilde{K} := r_*^{-1} K$. The rescaled almost-minimality constant is
 \[
-\widetilde{\Lambda} := \Lambda r_*^\alpha = C_1(N, \C, \alpha) U^{N-1+\alpha} \eps_1 \bar{r}_0^{-\alpha} \left(\frac{\bar{r}_0}{16000 U}\right)^\alpha = C_2(N, \C, \alpha)\,\eps_1,
+\widetilde{\Lambda} := \Lambda r_*^\alpha = C_1(N, \C, \alpha, D) U^{N-1+\alpha} \eps_1 \bar{r}_0^{-\alpha} \left(\frac{\bar{r}_0}{16000 U}\right)^\alpha = C_2(N, \C, \alpha, D)\,\eps_1,
 \]
 independent of $\bar{r}_0$. In particular, for every ball $B(x, 2r) \subset B_1$, every interior sub-ball $B(y, s) \Subset B(x, 2r)$, and every measurable set $F$ with $F \triangle \widetilde{\Omega}^+ \subset B(y, s)$, choosing $s' > s$ with $B(y, s') \Subset B(x, 2r)$ (so $F \triangle \widetilde{\Omega}^+ \Subset B(y, s')$), applying~\eqref{eq:tamanini-am} on $B(y, s')$, adding the identical perimeter $P(\widetilde{\Omega}^+; B(x, 2r) \setminus B(y, s')) = P(F; B(x, 2r) \setminus B(y, s'))$, and letting $s' \downarrow s$ yields
 \[
@@ -1281,26 +1451,32 @@ where $\Lambda_r := \widetilde{\Lambda}(2r)^\alpha = 2^\alpha C_2 \eps_1 r^\alph
 \[
 \mathbf{e}(\widetilde{\Omega}^+; x, r, \nu) := r^{1-N} \frac{1}{2} \int_{\partial^* \widetilde{\Omega}^+ \cap B(x, r)} |\nu_{\widetilde{\Omega}^+} - \nu|^2\,d\HH^{N-1}, \qquad \mathrm{Exc}(\widetilde{\Omega}^+, x, r) := \min_{\nu \in S^{N-1}} \mathbf{e}(\widetilde{\Omega}^+; x, r, \nu)
 \]
-satisfies $\mathbf{e}(\widetilde{\Omega}^+; 0, 1/2, e_N) \le C_3(N, \C, \alpha)\,\eps_1$, and therefore $\mathrm{Exc}(\widetilde{\Omega}^+, x, 1/4) \le 2^{N-1} C_3 \eps_1$ for every $x \in \widetilde{K} \cap B_{1/4}$.
+satisfies $\mathbf{e}(\widetilde{\Omega}^+; 0, 1/2, e_N) \le C_3(N, \C, \alpha, D)\,\eps_1$, and therefore $\mathrm{Exc}(\widetilde{\Omega}^+, x, 1/4) \le 2^{N-1} C_3 \eps_1$ for every $x \in \widetilde{K} \cap B_{1/4}$.
 
 We now deduce quantitative $C^{1,\alpha/2}$ graph regularity directly via the Tilt Lemma of Goldman--Novaga--Ruffini~\cite[Lemma~4.6 \& (4.14)]{GNR22} (cf.\ Tamanini~\cite{Tam82}). Although~\cite[(1.1)]{GNR22} is stated globally on $\R^N$, every competitor used in the proof of~\cite[Lemma~4.6]{GNR22} (for isotropic perimeter $\ell = 0$: density comparisons in~\cite[Proposition~3.1]{GNR22}, Lipschitz approximation~\cite[Proposition~4.4]{GNR22}, localized first-variation deformation~\cite[(4.5)]{GNR22}, and the reverse Poincar\'e/Caccioppoli inequality on interior cylinders as in~\cite[Lemma~24.9]{Mag12}, all evaluated via the localized total-perimeter inequality on $B(x, 2r)$ proved above) is an interior perturbation supported strictly inside $B(x, 2r)$ once we begin the auxiliary cylindrical approximation at a fixed dimensional fraction of $r$ (e.g., radius $r/(16\sqrt{2})$, so that all enlarged cylinders of relative radius up to $16$ stay strictly inside $B(x, r) \Subset B(x, 2r)$; the fixed dimensional contraction multiplies the initial cylindrical excess by a dimensional constant absorbed into $C_{\mathrm{gnr}}(N)$ and $C_{\theta_{\mathrm{t}}}(N, \theta_{\mathrm{t}})$ without affecting the $\theta_{\mathrm{t}}^2$ factor). Therefore, for every $\theta_{\mathrm{t}} \in (0, 1/4)$ small enough there exist $\eps_{\mathrm{it}}(\theta_{\mathrm{t}}, N) > 0$, $C_{\mathrm{gnr}}(N) \ge 1$ (independent of $\theta_{\mathrm{t}}$), and $C_{\theta_{\mathrm{t}}}(N, \theta_{\mathrm{t}}) \ge 1$ such that whenever $B(x, 2r) \subset B_1$ and $\mathrm{Exc}(\widetilde{\Omega}^+, x, r) + \Lambda_r \le \eps_{\mathrm{it}}$,
 \[
 \mathrm{Exc}(\widetilde{\Omega}^+, x, \theta_{\mathrm{t}} r) \le C_{\mathrm{gnr}} \theta_{\mathrm{t}}^2\,\mathrm{Exc}(\widetilde{\Omega}^+, x, r) + C_{\theta_{\mathrm{t}}} \Lambda_r.
 \]
-Fix $\theta_{\mathrm{t}} = \theta_{\mathrm{t}}(N, \alpha) \in (0, 1/4)$ so that $C_{\mathrm{gnr}} \theta_{\mathrm{t}}^2 \le \frac{1}{2}\theta_{\mathrm{t}}^\alpha$, and put $M_0 := \max(4^\alpha 2^{N-1} C_3,\, 2^{1+\alpha} C_{\theta_{\mathrm{t}}} \theta_{\mathrm{t}}^{-\alpha} C_2)$. Choosing $\eps_1 = \eps_1(N, \C, \alpha)$ small enough that $(M_0 + 2^\alpha C_2)\eps_1$ lies below $\eps_{\mathrm{it}}(\theta_{\mathrm{t}}, N)$ and the universal density threshold of~\cite[Proposition~3.1]{GNR22}, induction across $r_k := \theta_{\mathrm{t}}^k / 4$ ($k \ge 0$) yields $\mathrm{Exc}(\widetilde{\Omega}^+, x, r_k) \le M_0 \eps_1 r_k^\alpha$ for all $k \ge 0$ and $x \in \widetilde{K} \cap B_{1/4}$, and interpolation gives
+Fix $\theta_{\mathrm{t}} = \theta_{\mathrm{t}}(N, \alpha) \in (0, 1/4)$ so that $C_{\mathrm{gnr}} \theta_{\mathrm{t}}^2 \le \frac{1}{2}\theta_{\mathrm{t}}^\alpha$, and put $M_0 := \max(4^\alpha 2^{N-1} C_3,\, 2^{1+\alpha} C_{\theta_{\mathrm{t}}} \theta_{\mathrm{t}}^{-\alpha} C_2)$. Choosing $\eps_{\mathrm{per}} = \eps_{\mathrm{per}}(N, \C, \alpha, D)$ small enough (so $\eps_1 \le \eps_{\mathrm{per}}$) that $(M_0 + 2^\alpha C_2)\eps_1$ lies below $\eps_{\mathrm{it}}(\theta_{\mathrm{t}}, N)$ and the universal density threshold of~\cite[Proposition~3.1]{GNR22}, induction across $r_k := \theta_{\mathrm{t}}^k / 4$ ($k \ge 0$) yields $\mathrm{Exc}(\widetilde{\Omega}^+, x, r_k) \le M_0 \eps_1 r_k^\alpha$ for all $k \ge 0$ and $x \in \widetilde{K} \cap B_{1/4}$, and interpolation gives
 \[
 \mathrm{Exc}(\widetilde{\Omega}^+, x, r) \le C_4 \eps_1 r^\alpha \qquad \forall x \in \widetilde{K} \cap B_{1/4}, \quad \forall r \in (0, 1/4].
 \]
 Let $\nu(x, r) \in S^{N-1}$ attain $\mathrm{Exc}(\widetilde{\Omega}^+, x, r)$. By lower Ahlfors regularity~\eqref{eq:lower-ahlf}, for every $r \in (0, 1/4]$ and every comparable radius $s \in [r/2, r]$, $P(\widetilde{\Omega}^+; B(x, s)) \ge C_{\mathrm{Ahlf}}^{-1}(r/2)^{N-1}$, so averaging over $\partial^* \widetilde{\Omega}^+ \cap B(x, s)$ yields $|\nu(x, r) - \nu(x, s)| \le C_5 \sqrt{\eps_1}\, r^{\alpha/2}$. Summing over dyadic scales together with this comparable-radius bound gives a unique limit unit normal $\nu(x) := \lim_{r \to 0^+} \nu(x, r) \in S^{N-1}$ (along all real $r \downarrow 0$) at every $x \in \widetilde{K} \cap B_{1/4}$ with $|\nu(x) - \nu(x, r)| \le C_6 \sqrt{\eps_1}\, r^{\alpha/2}$ and $\mathbf{e}(\widetilde{\Omega}^+; x, r, \nu(x)) \le C_7 \eps_1 r^\alpha$. Comparing $\nu(x, 1/4)$ with $e_N$ on $B(x, 1/4) \subset B_{1/2}$ yields $|\nu(x) - e_N| \le C_8 \sqrt{\eps_1} \le 1/20$ (for small $\eps_1$). For any $x, y \in \widetilde{K} \cap B_{1/4}$, if $|x - y| \le 1/8$ (so $2|x - y| \le 1/4$), comparing $\nu(x, 2|x - y|)$ with $\nu(y, 2|x - y|)$ on $B(x, |x - y|)$ gives $|\nu(x) - \nu(y)| \le C_9 \sqrt{\eps_1}\, |x - y|^{\alpha/2}$, while if $|x - y| > 1/8$ the triangle inequality via $|\nu(\cdot) - e_N| \le C_8 \sqrt{\eps_1}$ gives the same bound after increasing $C_9$.
 
-Now let $x, y \in \widetilde{K} \cap B_{1/40}$ be distinct and put $r := |y - x| < 1/20$ (so $5r < 1/4$). Then $y$ lies in the cylinder $C_{\nu(x)}(x, \frac{3}{2} r)$ and $C_{\nu(x)}(x, 3r) \subset B(x, 5r) \subset B_{1/2}$, where the cylindrical excess satisfies $\mathrm{Exc}_{\nu(x)}(\widetilde{\Omega}^+, x, 3r) \le (5/3)^{N-1}\mathbf{e}(\widetilde{\Omega}^+; x, 5r, \nu(x)) \le C_{10}\eps_1 r^\alpha$. We claim that for $\eps_1 = \eps_1(N, \C, \alpha)$ sufficiently small, $|(y - x)\cdot\nu(x)| \le \frac{3}{20}|y - x|$ (cf.~\cite[Proposition~4.2]{GNR22} with $\delta = 1/10$ and radius $\frac{3}{2}r$). Indeed, by translation, rotation ($\nu(x) = e_N$), and rescaling by $r^{-1}$, if no such threshold $\eps_1$ existed, there would be sets of finite perimeter $E_k$ in $C_{e_N}(0, 3)$ satisfying the uniform two-phase volume density bounds $|E_k \cap B(z, \rho)|, |B(z, \rho) \setminus E_k| \ge c_{\mathrm{vol}}(N)\rho^N$ for every $z \in \spt(\|D\chi_{E_k}\|) \cap C_{e_N}(0, 3)$ and $B(z, \rho) \subset C_{e_N}(0, 3)$ together with uniform upper perimeter bounds~\eqref{eq:lower-ahlf}, such that $0 \in \spt(\|D\chi_{E_k}\|)$, $\mathrm{Exc}_{e_N}(E_k, 0, 3) \to 0$, and yet there exist $y_k \in \spt(\|D\chi_{E_k}\|) \cap C_{e_N}(0, 3/2)$ with $|(y_k)_N| > \frac{3}{20}$. By $BV$ compactness~\cite[Theorem~12.26]{Mag12}, along a subsequence $\chi_{E_k} \to \chi_{E_\infty}$ in $L^1(C_{e_N}(0, 3))$ and $y_k \to y_\infty \in \overline{C_{e_N}(0, 3/2)}$ with $|(y_\infty)_N| \ge \frac{3}{20}$. Lower semicontinuity of $\int (1 - \nu_{E_k}\cdot e_N)\,d\|D\chi_{E_k}\|$ (since $\mathrm{Exc}_{e_N}(E_k, 0, 3) \to 0$) forces $D\chi_{E_\infty} = e_N \|D\chi_{E_\infty}\|$ on $C_{e_N}(0, 3)$, so $\chi_{E_\infty}$ depends only on $x_N$ and is non-decreasing in $x_N$; since $0 \in \spt(\|D\chi_{E_k}\|)$ has uniform two-phase density $c_{\mathrm{vol}}(N)$ on every ball $B_\rho$, $E_\infty$ cannot be constant and its sole jump hyperplane must be $\{x_N = 0\}$, i.e., $E_\infty = \{x_N > 0\} \cap C_{e_N}(0, 3)$ a.e. However, $B(y_\infty, 1/20) \Subset C_{e_N}(0, 3) \setminus \{x_N = 0\}$ lies strictly inside one phase of $E_\infty$, contradicting the uniform two-phase volume density $c_{\mathrm{vol}}(N)$ on $B(y_k, 1/40) \subset B(y_\infty, 1/20)$ for large $k$. Thus $|(y - x)\cdot \nu(x)| \le \frac{3}{20}|y - x|$. Combined with $|\nu(x) - e_N| \le 1/20$, this gives $|y_N - x_N| \le \frac{1}{5}|y - x|$, whence $|y_N - x_N| < \frac{1}{4}|y' - x'|$ for all $x, y \in \widetilde{K} \cap B_{1/40}$. Since $D_{1/64} \times (-1/64, 1/64) \subset B_{1/40}$ and $\widetilde{K}$ separates $D^+_{2\eps_1}(0, 1)$ from $D^-_{2\eps_1}(0, 1)$ in $B_1$ (with $2\eps_1 < 1/128$), every vertical segment $\{x'\} \times (-1/64, 1/64)$ ($x' \in D_{1/64}$) meets $\widetilde{K} \cap B_{1/40}$ exactly once. Thus $\widetilde{K} \cap (D_{1/64} \times (-1/64, 1/64)) = \operatorname{graph}(g)$ for a unique $\frac{1}{4}$-Lipschitz function $g : D_{1/64} \to (-2\eps_1, 2\eps_1)$ with $g(0) = 0$ and $\widetilde{\Omega}^+ \cap B_{1/64} = \{x_N > g(x')\} \cap B_{1/64}$. By Rademacher's theorem and Lebesgue differentiation of $\nu_{\widetilde{\Omega}^+}$ on $\partial^* \widetilde{\Omega}^+$ (using $\mathbf{e}(\widetilde{\Omega}^+; x, r, \nu(x)) \to 0$), we have $\nabla g(x') = -\nu'(x', g(x'))/\nu_N(x', g(x'))$ for $\LL^{N-1}$-a.e.\ $x' \in D_{1/64}$. Since the right-hand side lies in $C^{0,\alpha/2}(D_{1/64})$ (with $\nu_N \ge 19/20$ and $|\nu'|/\nu_N < 1/4$), it follows that $g \in C^{1,\alpha/2}(D_{1/64})$ everywhere. Rescaling back to $B(0, r_*)$, we conclude that $K \cap B(0, c)$ is a $C^{1,\alpha/2}$ graph over $P$ with uniform radius $c = c(N, \C, \alpha) := r_*/64 = \theta / (1024000 U)$. This proves~(1).
 
-\medskip\noindent\textbf{Step 3: Point-local upgrade to $C^{1,1/2}$ for Griffith minimizers ($h \equiv 0$).}
-Suppose $h \equiv 0$. By Step~2 (for the given $\alpha \in (0, 1)$), $K \cap B(0, c)$ is an embedded $C^{1,\gamma}$ hypersurface with $\gamma := \alpha/2 \in (0, 1/2)$. Because being a $C^{1,1/2}$ embedded hypersurface is a local property on the open ball $B(0, c)$, it suffices to fix an arbitrary point $x_* \in K \cap B(0, c)$ and show that $K$ is a $C^{1,1/2}$ graph in some neighborhood of $x_*$. Translating $x_*$ to $0$ and rotating so that the tangent hyperplane to $K$ at $x_*$ is $\{x_N = 0\}$ (replacing $\C$ by the rotated constant elasticity tensor and orienting $e_N$ into $\Omega^+$), there exists a small radius $\rho_* > 0$ (depending on $x_*$ and $K$) such that $B(0, 100 U \rho_*) \Subset B(0, r_*)$ (in the original coordinates, i.e., $B(x_*, 100 U \rho_*) \Subset B(0, r_*)$), $K \cap B_{\rho_*} = \operatorname{graph}(g_*) \cap B_{\rho_*}$ for $g_* \in C^{1,\gamma}(D_{\rho_*})$ with $g_*(0) = 0$, $\nabla g_*(0) = 0$, and $\|\nabla g_*\|_{L^\infty(D_{\rho_*})} \le 1/4$, and $\Omega^+ \cap B_{\rho_*} = \{x_N > g_*(x')\} \cap B_{\rho_*}$.
+Now let $x, y \in \widetilde{K} \cap B_{1/40}$ be distinct and put $r := |y - x| < 1/20$ (so $5r < 1/4$). Then $y$ lies in the cylinder $C_{\nu(x)}(x, \frac{3}{2} r)$ and $C_{\nu(x)}(x, 3r) \subset B(x, 5r) \subset B_{1/2}$, where the cylindrical excess satisfies $\mathrm{Exc}_{\nu(x)}(\widetilde{\Omega}^+, x, 3r) \le (5/3)^{N-1}\mathbf{e}(\widetilde{\Omega}^+; x, 5r, \nu(x)) \le C_{10}\eps_1 r^\alpha$. By Lemma~\ref{lem:height-bound}, applied after translation, rotation ($\nu(x) = e_N$), and rescaling by $r^{-1}$ for $\eps_1 \le \eps_{\mathrm{per}}(N, \C, \alpha, D)$ sufficiently small, we obtain $|(y - x)\cdot\nu(x)| \le \frac{3}{20}|y - x|$ (cf.~\cite[Proposition~4.2]{GNR22} with $\delta = 1/10$ and radius $\frac{3}{2}r$). Combined with $|\nu(x) - e_N| \le 1/20$, this gives $|y_N - x_N| \le \frac{1}{5}|y - x|$, whence $|y_N - x_N| < \frac{1}{4}|y' - x'|$ for all $x, y \in \widetilde{K} \cap B_{1/40}$. Since $D_{1/64} \times (-1/64, 1/64) \subset B_{1/40}$ and $\widetilde{K}$ separates $D^+_{2\eps_1}(0, 1)$ from $D^-_{2\eps_1}(0, 1)$ in $B_1$ (with $2\eps_1 < 1/128$), every vertical segment $\{x'\} \times (-1/64, 1/64)$ ($x' \in D_{1/64}$) meets $\widetilde{K} \cap B_{1/40}$ exactly once. Thus $\widetilde{K} \cap (D_{1/64} \times (-1/64, 1/64)) = \operatorname{graph}(g)$ for a unique $\frac{1}{4}$-Lipschitz function $g : D_{1/64} \to (-2\eps_1, 2\eps_1)$ with $g(0) = 0$ and $\widetilde{\Omega}^+ \cap B_{1/64} = \{x_N > g(x')\} \cap B_{1/64}$. By Rademacher's theorem and Lebesgue differentiation of $\nu_{\widetilde{\Omega}^+}$ on $\partial^* \widetilde{\Omega}^+$ (using $\mathbf{e}(\widetilde{\Omega}^+; x, r, \nu(x)) \to 0$), we have $\nabla g(x') = -\nu'(x', g(x'))/\nu_N(x', g(x'))$ for $\LL^{N-1}$-a.e.\ $x' \in D_{1/64}$. Since the right-hand side lies in $C^{0,\alpha/2}(D_{1/64})$ (with $\nu_N \ge 19/20$ and $|\nu'|/\nu_N < 1/4$), it follows that $g \in C^{1,\alpha/2}(D_{1/64})$ everywhere. Rescaling back to $B(0, r_*)$, we conclude that $K \cap B(0, c)$ is a $C^{1,\alpha/2}$ graph over $P$ with uniform radius $c := r_*/64 = \bar{r}_0 / (1024000 U)$. This proves~(1) and~(2).
+\end{proof}
 
-First we show $\nabla u \in L^\infty$ up to $K$ on both sides near $0$ (adapting the 2D zero-gauge upgrade of~\cite{FLS25reg} to all $N \ge 2$). Because $\int_{B_{\rho_*}\setminus K} |e(u)|^2\,dx < \infty$ and $\{x_N > g_*(x')\} \cap B_{\rho_*}$ (resp.\ $\{x_N < g_*(x')\} \cap B_{\rho_*}$) is a Lipschitz domain, Korn's inequality implies $u \in H^1$ up to $K$ on each side. Straightening $K$ locally via the $C^{1,\gamma}$ diffeomorphism $\Phi(y', y_N) := (y', y_N + g_*(y'))$ (with $D\Phi(0) = \id$) transforms the local equilibrium system $\divg(\C e(u)) = 0$ with traction-free condition $\C e(u)\nu = 0$ on $K$ into a divergence-form system $\divg(\widetilde{\C}(y)\nabla \tilde{u}) = 0$ on a flat half-ball $B^+_\rho$ ($\rho \in (0, \rho_*/2]$) with $\tilde{u} \in H^1(B^+_\rho; \R^N)$, $C^{0,\gamma}$ coefficients $\widetilde{\C}(y)$ satisfying $\widetilde{\C}(0) = \C$, and homogeneous conormal boundary condition $\widetilde{\C}(y)\nabla\tilde{u}\cdot e_N = 0$ on $\{y_N = 0\}$.
+\begin{lemma}[Frozen-coefficient half-ball Campanato gradient decay]\label{lem:campanato-halfball}
+Let $\C$ be a constant fourth-order elasticity tensor satisfying minor and major symmetry and~\eqref{eq:ellipticity}. There exist $\delta_{\C} > 0$ and $C = C(N, \C) \ge 1$ such that for any constant fourth-order tensor $\widetilde{\C}_0$ with $|\widetilde{\C}_0 - \C| \le \delta_{\C}$, any $y_0 \in \{y_N = 0\}$, any $R > 0$, and any $v \in H^1(B^+_R(y_0); \R^N)$ solving $\divg(\widetilde{\C}_0 \nabla v) = 0$ in $B^+_R(y_0)$ with homogeneous conormal boundary condition $\widetilde{\C}_0 \nabla v \cdot e_N = 0$ on $B_R(y_0) \cap \{y_N = 0\}$, we have for all $0 < r \le R/2$:
+\begin{align}
+\int_{B^+_r(y_0)} |\nabla v - (\nabla v)_{B^+_r(y_0)}|^2\,dy &\le C \left(\frac{r}{R}\right)^{N+2} \int_{B^+_R(y_0)} |\nabla v - (\nabla v)_{B^+_R(y_0)}|^2\,dy, \label{eq:camp-osc}\\
+\int_{B^+_r(y_0)} |\nabla v|^2\,dy &\le C \left(\frac{r}{R}\right)^N \int_{B^+_R(y_0)} |\nabla v|^2\,dy. \label{eq:camp-energy}
+\end{align}
+\end{lemma}
 
-We record the constant-coefficient half-ball Campanato decay for the full gradient for any constant fourth-order tensor $\widetilde{\C}_0$ sufficiently close to $\C$ (specifically, all frozen tensors $\widetilde{\C}_0 = \widetilde{\C}(y_0)$ for $y_0 \in B_\rho \cap \{y_N = 0\}$ with $\rho$ small, which need not retain minor symmetry but satisfy two open conditions near $\widetilde{\C}(0) = \C$: uniform mixed-boundary coercivity $\int_{B^+_R(y_0)} \widetilde{\C}_0 \nabla\psi : \nabla\psi \ge c_0' \int_{B^+_R(y_0)} |\nabla\psi|^2$ for all $\psi \in H^1(B^+_R(y_0); \R^N)$ vanishing on the curved spherical cap $(\partial B_R(y_0))^+$, and invertibility of the normal block $(\widetilde{A}_0)_{ij} := (\widetilde{\C}_0)_{iNjN}$). If $v \in H^1(B^+_R(y_0); \R^N)$ ($y_0 \in \{y_N = 0\}$) solves $\divg(\widetilde{\C}_0 \nabla v) = 0$ in $B^+_R(y_0)$ with $\widetilde{\C}_0 \nabla v \cdot e_N = 0$ on $B_R(y_0) \cap \{y_N = 0\}$, set $M := (\nabla v)_{B^+_R(y_0)}$ and $v_0(y) := v(y) - M y$. Then $v_0$ solves $\divg(\widetilde{\C}_0 \nabla v_0) = 0$ with \emph{constant} boundary traction $\tau_0 := -\widetilde{\C}_0 M \cdot e_N$ on $\{y_N = 0\}$. Fixing a cutoff $\eta \in C_c^\infty(B_{3R/4}(y_0))$ with $\eta \equiv 1$ on $B_{R/2}(y_0)$ and $|\nabla \eta| \le 8/R$, for every tangential direction $1 \le j \le N - 1$ and shift $|h| < R/8$, testing the weak formulation for $v_0$ with $\psi = D^{-h}_j(\eta^2 D^h_j v_0)$ annihilates the constant traction ($\int_{\{y_N=0\}} \tau_0 \cdot D^{-h}_j(\eta^2 D^h_j v_0) = 0$), and mixed-boundary coercivity on $B^+_R(y_0)$ gives
+\begin{proof}
+By~\eqref{eq:ellipticity}, minor symmetry of $\C$, and Korn's inequality for functions vanishing on the curved spherical cap $(\partial B_R(y_0))^+$, there exists $\delta_{\C} > 0$ such that every constant fourth-order tensor $\widetilde{\C}_0$ with $|\widetilde{\C}_0 - \C| \le \delta_{\C}$ (which need not retain minor symmetry) satisfies two open conditions near $\C$: uniform mixed-boundary coercivity $\int_{B^+_R(y_0)} \widetilde{\C}_0 \nabla\psi : \nabla\psi \ge c_0' \int_{B^+_R(y_0)} |\nabla\psi|^2$ for all $\psi \in H^1(B^+_R(y_0); \R^N)$ vanishing on $(\partial B_R(y_0))^+$, and invertibility of the normal block $(\widetilde{A}_0)_{ij} := (\widetilde{\C}_0)_{iNjN}$. Set $M := (\nabla v)_{B^+_R(y_0)}$ and $v_0(y) := v(y) - M y$. Then $v_0$ solves $\divg(\widetilde{\C}_0 \nabla v_0) = 0$ with \emph{constant} boundary traction $\tau_0 := -\widetilde{\C}_0 M \cdot e_N$ on $\{y_N = 0\}$. Fixing a cutoff $\eta \in C_c^\infty(B_{3R/4}(y_0))$ with $\eta \equiv 1$ on $B_{R/2}(y_0)$ and $|\nabla \eta| \le 8/R$, for every tangential direction $1 \le j \le N - 1$ and shift $|h| < R/8$, testing the weak formulation for $v_0$ with $\psi = D^{-h}_j(\eta^2 D^h_j v_0)$ annihilates the constant traction ($\int_{\{y_N=0\}} \tau_0 \cdot D^{-h}_j(\eta^2 D^h_j v_0) = 0$), and mixed-boundary coercivity on $B^+_R(y_0)$ gives
 \[
 \int_{B^+_R(y_0)} |\nabla(\eta D^h_j v_0)|^2\,dy \le C R^{-2} \int_{B^+_R(y_0)} |\nabla v_0|^2\,dy.
 \]
@@ -1308,11 +1484,24 @@ Recovering $\partial_{NN} v_0$ via the invertible normal block $\widetilde{A}_0$
 \[
 \|\nabla^2 v\|_{L^\infty(B^+_{R/2}(y_0))}^2 \le C R^{-(N+2)} \int_{B^+_R(y_0)} |\nabla v - (\nabla v)_{B^+_R(y_0)}|^2\,dy.
 \]
-Integrating over $B^+_r(y_0)$ ($0 < r \le R/2$) yields both
-\begin{align*}
-\int_{B^+_r(y_0)} |\nabla v - (\nabla v)_{B^+_r(y_0)}|^2\,dy &\le C \left(\frac{r}{R}\right)^{N+2} \int_{B^+_R(y_0)} |\nabla v - (\nabla v)_{B^+_R(y_0)}|^2\,dy, \\
-\int_{B^+_r(y_0)} |\nabla v|^2\,dy &\le C \left(\frac{r}{R}\right)^N \int_{B^+_R(y_0)} |\nabla v|^2\,dy.
-\end{align*}
+Integrating over $B^+_r(y_0)$ ($0 < r \le R/2$) gives~\eqref{eq:camp-osc}. Moreover, since
+\[
+\|\nabla^2 v\|_{L^\infty(B^+_{R/2}(y_0))}^2 \le C R^{-(N+2)} \int_{B^+_R(y_0)} |\nabla v|^2\,dy,
+\]
+the triangle inequality around $(\nabla v)_{B^+_{R/2}(y_0)}$ yields $\|\nabla v\|_{L^\infty(B^+_{R/2}(y_0))}^2 \le C R^{-N} \int_{B^+_R(y_0)} |\nabla v|^2\,dy$, and integrating over $B^+_r(y_0)$ gives~\eqref{eq:camp-energy}.
+\end{proof}
+
+\begin{proposition}[Point-local $C^{1,1/2}$ upgrade for Griffith minimizers]\label{prop:c1-half-upgrade}
+Under the hypotheses of Proposition~\ref{prop:perim-c1alpha} with $h \equiv 0$, let $\gamma := \alpha/2 \in (0, 1/2)$ and let $x_* \in K \cap B(0, c)$. Then $\nabla u$ is locally $C^{0,\gamma/2}$ up to $K$ on both sides near $x_*$, and $K$ is a $C^{1,1/2}$ graph in a neighborhood of $x_*$.
+\end{proposition}
+
+\begin{proof}
+Suppose $h \equiv 0$. By Proposition~\ref{prop:perim-c1alpha} (for the given $\alpha \in (0, 1)$), $K \cap B(0, c)$ is an embedded $C^{1,\gamma}$ hypersurface with $\gamma := \alpha/2 \in (0, 1/2)$. Because being a $C^{1,1/2}$ embedded hypersurface is a local property on the open ball $B(0, c)$, it suffices to fix an arbitrary point $x_* \in K \cap B(0, c)$ and show that $K$ is a $C^{1,1/2}$ graph in some neighborhood of $x_*$. Translating $x_*$ to $0$ and rotating so that the tangent hyperplane to $K$ at $x_*$ is $\{x_N = 0\}$ (replacing $\C$ by the rotated constant elasticity tensor and orienting $e_N$ into $\Omega^+$), there exists a small radius $\rho_* > 0$ (depending on $x_*$ and $K$) such that $B(0, 100 U \rho_*) \Subset B(0, r_*)$ (in the original coordinates, i.e., $B(x_*, 100 U \rho_*) \Subset B(0, r_*)$), $K \cap B_{\rho_*} = \operatorname{graph}(g_*) \cap B_{\rho_*}$ for $g_* \in C^{1,\gamma}(D_{\rho_*})$ with $g_*(0) = 0$, $\nabla g_*(0) = 0$, and $\|\nabla g_*\|_{L^\infty(D_{\rho_*})} \le 1/4$, and $\Omega^+ \cap B_{\rho_*} = \{x_N > g_*(x')\} \cap B_{\rho_*}$.
+
+First we show $\nabla u \in L^\infty$ up to $K$ on both sides near $0$ (adapting the 2D zero-gauge upgrade of~\cite{FLS25reg} to all $N \ge 2$). Because $\int_{B_{\rho_*}\setminus K} |e(u)|^2\,dx < \infty$ and $\{x_N > g_*(x')\} \cap B_{\rho_*}$ (resp.\ $\{x_N < g_*(x')\} \cap B_{\rho_*}$) is a Lipschitz domain, Korn's inequality implies $u \in H^1$ up to $K$ on each side. Straightening $K$ locally via the $C^{1,\gamma}$ diffeomorphism $\Phi(y', y_N) := (y', y_N + g_*(y'))$ (with $D\Phi(0) = \id$) transforms the local equilibrium system $\divg(\C e(u)) = 0$ with traction-free condition $\C e(u)\nu = 0$ on $K$ into a divergence-form system $\divg(\widetilde{\C}(y)\nabla \tilde{u}) = 0$ on a flat half-ball $B^+_\rho$ ($\rho \in (0, \rho_*/2]$) with $\tilde{u} \in H^1(B^+_\rho; \R^N)$, $C^{0,\gamma}$ coefficients $\widetilde{\C}(y)$ satisfying $\widetilde{\C}(0) = \C$, and homogeneous conormal boundary condition $\widetilde{\C}(y)\nabla\tilde{u}\cdot e_N = 0$ on $\{y_N = 0\}$. Shrinking $\rho \in (0, \rho_*/2]$ if needed, we ensure $|\widetilde{\C}(y_0) - \C| \le \delta_{\C}$ for every $y_0 \in B_\rho \cap \{y_N = 0\}$, where $\delta_{\C}$ is the threshold of Lemma~\ref{lem:campanato-halfball}.
+
+By Lemma~\ref{lem:campanato-halfball}, for every $y_0 \in B_{\rho/2} \cap \{y_N = 0\}$, $B^+_R(y_0) \subset B^+_\rho$, and $0 < r \le R/2$, any solution $v \in H^1(B^+_R(y_0); \R^N)$ of $\divg(\widetilde{\C}(y_0)\nabla v) = 0$ with conormal condition $\widetilde{\C}(y_0)\nabla v \cdot e_N = 0$ on $\{y_N = 0\}$ satisfies~\eqref{eq:camp-osc}--\eqref{eq:camp-energy}.
+
 Now freeze coefficients at any $y_0 \in B_{\rho/2} \cap \{y_N = 0\}$ on $B^+_R(y_0)$: let $v \in H^1(B^+_R(y_0); \R^N)$ solve the constant-coefficient problem $\divg(\widetilde{\C}(y_0)\nabla v) = 0$ with $v = \tilde{u}$ on $(\partial B_R(y_0))^+$ and conormal condition $\widetilde{\C}(y_0)\nabla v\cdot e_N = 0$ on $\{y_N = 0\}$. Then $w := \tilde{u} - v$ vanishes on $(\partial B_R(y_0))^+$ and satisfies $\int_{B^+_R(y_0)} \widetilde{\C}(y_0)\nabla w : \nabla w = \int_{B^+_R(y_0)} (\widetilde{\C}(y_0) - \widetilde{\C}(y))\nabla \tilde{u} : \nabla w$. Applying mixed-boundary coercivity of $\widetilde{\C}(y_0)$ and $[\widetilde{\C}]_{C^{0,\gamma}} < \infty$ yields $\int_{B^+_R(y_0)} |\nabla w|^2 \le C R^{2\gamma} \int_{B^+_R(y_0)} |\nabla \tilde{u}|^2$. Combining with the constant-coefficient energy decay above and Giaquinta's Iteration Lemma~\cite[Ch.~III, Lemma~2.1]{Gia83} gives Morrey growth $\int_{B^+_R(y_0)} |\nabla \tilde{u}|^2 \le C R^{N - \gamma}$; substituting this into the frozen mean-oscillation inequality gives
 \begin{multline*}
 \int_{B^+_r(y_0)} |\nabla \tilde{u} - (\nabla \tilde{u})_{B^+_r(y_0)}|^2\,dy \\
@@ -1320,7 +1509,7 @@ Now freeze coefficients at any $y_0 \in B_{\rho/2} \cap \{y_N = 0\}$ on $B^+_R(y
 \end{multline*}
 A second application of~\cite[Ch.~III, Lemma~2.1 \& Theorem~1.2]{Gia83} (combined with standard interior Schauder estimates away from $\{y_N = 0\}$) yields $\nabla \tilde{u} \in C^{0,\gamma/2}_{\mathrm{loc}}(B^+_{\rho/2} \cup (B_{\rho/2} \cap \{y_N = 0\}))$, and symmetrically on the lower side. Hence $\nabla u$ is bounded up to $K$ on both sides in a ball $B_{\rho_1}$ ($\rho_1 \in (0, \rho/4]$), giving $\omega_u(x, R) \le C_* R$ for all $x \in K \cap B_{\rho_1/2}$ and $R \in (0, \rho_1/2]$ (with a possibly solution-dependent constant $C_* < \infty$).
 
-Repeating the smooth phase comparison of Step~2 on every ball $B(z, r) \subset B_{\rho_1/(200 U)}$ (so that $B(x, 48 U r) \Subset B_{\rho_1/2}$ remains inside the $\nabla u \in L^\infty$ patch, and $h \equiv 0$) yields~\eqref{eq:tamanini-am} with $\alpha = 1$ and constant $\Lambda_1 := 2 C_0 C_N (48 U)^N C_*$ on $B_{\rho_1/(200 U)}$. Put $r_2' := \rho_1 / (800 U)$. For every disk $D(x', r) \Subset D_{r_2'}$, set $A(p) := \sqrt{1 + |p|^2}$, $p_* := \fint_{D(x', r)} \nabla g_*$, and let $h_0 \in C^{1,\gamma}(\overline{D(x', r)}) \cap C^\infty(D(x', r))$ solve the constant-coefficient elliptic PDE $\divg(D^2 A(p_*) \nabla h_0) = 0$ in $D(x', r)$ with $h_0 = g_*$ on $\partial D(x', r)$. Rescaling $D(x', r)$ to $D_1$ and applying $C^{1,\gamma}$ boundary Schauder estimates~\cite[Theorem~8.34]{GT01} (see also~\cite[Theorem~5.19]{GM12}) gives $\|\nabla h_0 - p_*\|_{L^\infty(D(x', r))} \le C r^\gamma$ and $\|h_0 - g_*\|_{L^\infty(D(x', r))} \le C r^{1+\gamma} \le r/4$ for small $r$. Extending $h_0 := g_*$ outside $D(x', r)$ and replacing $\Omega^+$ inside $B((x', g_*(x')), 3r) \subset B_{\rho_1/(200 U)}$ by the epigraph $F := \{y_N > h_0(y')\}$ (so $F \triangle \Omega^+ \Subset B((x', g_*(x')), 3r)$ because $|g_*(y') - g_*(x')| \le r/4$ and $|h_0(y') - g_*(y')| \le r/4$ on $D(x', r)$), \eqref{eq:tamanini-am} with $\alpha = 1$ gives
+Repeating the smooth phase comparison in the proof of Proposition~\ref{prop:perim-c1alpha} on every ball $B(z, r) \subset B_{\rho_1/(200 U)}$ (so that $B(x, 48 U r) \Subset B_{\rho_1/2}$ remains inside the $\nabla u \in L^\infty$ patch, and $h \equiv 0$) yields~\eqref{eq:tamanini-am} with $\alpha = 1$ and constant $\Lambda_1 := 2 C_0 C_N (48 U)^N C_*$ on $B_{\rho_1/(200 U)}$. Put $r_2' := \rho_1 / (800 U)$. For every disk $D(x', r) \Subset D_{r_2'}$, set $A(p) := \sqrt{1 + |p|^2}$, $p_* := \fint_{D(x', r)} \nabla g_*$, and let $h_0 \in C^{1,\gamma}(\overline{D(x', r)}) \cap C^\infty(D(x', r))$ solve the constant-coefficient elliptic PDE $\divg(D^2 A(p_*) \nabla h_0) = 0$ in $D(x', r)$ with $h_0 = g_*$ on $\partial D(x', r)$. Rescaling $D(x', r)$ to $D_1$ and applying $C^{1,\gamma}$ boundary Schauder estimates~\cite[Theorem~8.34]{GT01} (see also~\cite[Theorem~5.19]{GM12}) gives $\|\nabla h_0 - p_*\|_{L^\infty(D(x', r))} \le C r^\gamma$ and $\|h_0 - g_*\|_{L^\infty(D(x', r))} \le C r^{1+\gamma} \le r/4$ for small $r$. Extending $h_0 := g_*$ outside $D(x', r)$ and replacing $\Omega^+$ inside $B((x', g_*(x')), 3r) \subset B_{\rho_1/(200 U)}$ by the epigraph $F := \{y_N > h_0(y')\}$ (so $F \triangle \Omega^+ \Subset B((x', g_*(x')), 3r)$ because $|g_*(y') - g_*(x')| \le r/4$ and $|h_0(y') - g_*(y')| \le r/4$ on $D(x', r)$), \eqref{eq:tamanini-am} with $\alpha = 1$ gives
 \[
 \int_{D(x', r)} \big(A(\nabla g_*) - A(\nabla h_0)\big)\,dy' \le \Lambda_1 (3r)^N.
 \]
@@ -1336,25 +1525,9 @@ gives, for all $0 < \rho \le r$,
 \[
 \int_{D(x', \rho)} |\nabla g_* - (\nabla g_*)_\rho|^2\,dy' \le C_2\left[\left(\frac{\rho}{r}\right)^{N+1} + r^\gamma\right] \int_{D(x', r)} |\nabla g_* - (\nabla g_*)_r|^2\,dy' + C_2 \Lambda_1 r^N.
 \]
-Since $N < N + 1$, Giaquinta's Iteration Lemma~\cite[Ch.~III, Lemma~2.1]{Gia83} and Campanato's characterization~\cite[Ch.~III, Theorem~1.2]{Gia83} yield $\nabla g_* \in C^{0, 1/2}$ near $0$, i.e., $K$ is a $C^{1, 1/2}$ embedded hypersurface in a neighborhood of $x_*$. Since $x_* \in K \cap B(0, c)$ was arbitrary, $K \cap B(0, c)$ is an embedded $C^{1, 1/2}$ hypersurface. This proves~(2).
+Since $N < N + 1$, Giaquinta's Iteration Lemma~\cite[Ch.~III, Lemma~2.1]{Gia83} and Campanato's characterization~\cite[Ch.~III, Theorem~1.2]{Gia83} yield $\nabla g_* \in C^{0, 1/2}$ near $0$, i.e., $K$ is a $C^{1, 1/2}$ embedded hypersurface in a neighborhood of $x_*$. 
 \end{proof}
 
-\begin{proof}[Proof of Corollary~\ref{cor:partial-reg}]
-We verify that~\eqref{eq:main-hyp} (with $h \equiv 0$) holds at $\HH^{N-1}$-a.e.\ $x_0 \in K$ for sufficiently small $r_0 > 0$:
-\begin{enumerate}[label=\textup{(\arabic*)}]
-\item \emph{$\beta_K(x_0, r) \to 0$:} Since $\HH^{N-1}(K \setminus J_u) = 0$ and $J_u$ is countably $\HH^{N-1}$-rectifiable~\cite[Theorem~6.2]{DM13}, at $\HH^{N-1}$-a.e.\ $x_0 \in K$ the set $K$ admits an approximate tangent hyperplane $H_{x_0} = x_0 + \nu_{x_0}^\perp$, so $\HH^{N-1}(K \cap B(x_0, r) \cap \{|(x - x_0)\cdot\nu_{x_0}| > \eps r\}) = o(r^{N-1})$ for every $\eps > 0$. By lower Ahlfors regularity~\eqref{eq:lower-ahlf} (exactly as in Step~2 of Proposition~\ref{prop:hole-filling}), $\lim_{r \to 0^+} \beta_K(x_0, r) = 0$, and the optimal unit normals satisfy $\nu(x_0, r) \to \pm \nu_{x_0}$ (so after consistent orientation, the rescaled caps $D^\pm_{\beta_K(x_0, r)}(0, 1)$ converge in $L^1(B_1)$ to $B^\pm(0, 1) := \{y \in B_1 : \pm y \cdot \nu_{x_0} > 0\}$).
-\item \emph{$\omega_u(x_0, r) \to 0$:} Since $\LL^N(K) = 0$, the finite Radon measure $|e(u)|^2 \LL^N \llcorner (\Omega \setminus K)$ is mutually singular with $\HH^{N-1} \llcorner K$, so Besicovitch differentiation~\cite[Theorem~2.22]{AFP00} gives $\lim_{r \to 0^+} \omega_u(x_0, r) = 0$ for $\HH^{N-1}$-a.e.\ $x_0 \in K$.
-\item \emph{$J_u(x_0, r) \to +\infty$:} By~\cite[Theorem~6.2]{DM13}, at $\HH^{N-1}$-a.e.\ $x_0 \in J_u$, $u$ admits distinct one-sided approximate limits $u^+(x_0) \ne u^-(x_0)$ such that $\hat{u}_r(y) := u(x_0 + r y) \to u^\pm(x_0)$ in measure on $B^\pm(0, 1)$. Setting $\hat{a}^\pm_r(y) := a^\pm_{x_0, r}(x_0 + r y)$, Korn--Poincar\'e on $D^\pm_{\beta_r}(0, 1)$ yields
-\[
-\|\hat{u}_r - \hat{a}^\pm_r\|_{L^2(D^\pm_{\beta_r}(0, 1))}^2 \le C_N \int_{D^\pm_{\beta_r}(0, 1)} |e(\hat{u}_r)|^2\,dy \le C_N r\,\omega_u(x_0, r) \longrightarrow 0.
-\]
-Since $D^\pm_{\beta_r}(0, 1) \to B^\pm(0, 1)$ in $L^1(B_1)$, we obtain $\hat{a}^\pm_r \to u^\pm(x_0)$ in measure on $B^\pm(0, 1)$. Because $\hat{a}^\pm_r$ are affine maps, convergence in measure on $B^\pm(0, 1)$ implies uniform convergence $\hat{a}^\pm_r \to u^\pm(x_0)$ on $\overline{B_1}$ (by Lemma~\ref{lem:affine-norm} on the sublevel sets $\{|\hat{a}^\pm_r - u^\pm(x_0)| \le \delta\}$). Therefore
-\[
-J_u(x_0, r) = r^{-1/2} \inf_{z \in r^{-1}(K - x_0) \cap B_1} |\hat{a}^+_r(z) - \hat{a}^-_r(z)| = \big(|u^+(x_0) - u^-(x_0)| + o(1)\big) r^{-1/2} \longrightarrow +\infty.
-\]
-\end{enumerate}
-Hence~\eqref{eq:main-hyp} holds (for $\alpha = 1/2$) at $\HH^{N-1}$-a.e.\ $x_0 \in K$ for sufficiently small $r_0 > 0$, and Theorem~\ref{thm:main}(2) implies that $K$ is locally a $C^{1,1/2}$ embedded hypersurface near every such $x_0$. Letting $K_{\mathrm{reg}} \subset K$ be the relatively open subset of points near which $K$ is a $C^{1,1/2}$ embedded hypersurface, $K_{\mathrm{sing}} := K \setminus K_{\mathrm{reg}}$ is relatively closed in $K$ and satisfies $\HH^{N-1}(K_{\mathrm{sing}}) = 0$.
-\end{proof}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
@@ -1367,8 +1540,11 @@ Luigi Ambrosio, Nicola Fusco, and Diego Pallara, \emph{Partial regularity of fre
 \bibitem{AFP00}
 \bysame, \emph{Functions of bounded variation and free discontinuity problems}, Oxford Mathematical Monographs, The Clarendon Press, Oxford University Press, New York, 2000.
 
-\bibitem{BI23}
+\bibitem{BI22}
 Jean-Fran{\c{c}}ois Babadjian, Flaviana Iurlano, and Antoine Lemenant, \emph{Partial regularity for the crack set minimizing the two-dimensional {G}riffith energy}, J. Eur. Math. Soc. (JEMS) \textbf{24} (2022), no.~7, 2443--2492.
+
+\bibitem{BFM08}
+Blaise Bourdin, Gilles~A. Francfort, and Jean-Jacques Marigo, \emph{The variational approach to fracture}, J. Elasticity \textbf{91} (2008), no.~1--3, 5--148.
 
 \bibitem{CCI19}
 Antonin Chambolle, Sergio Conti, and Flaviana Iurlano, \emph{Approximation of functions with small jump sets and existence of strong minimizers of {G}riffith's energy}, J. Math. Pures Appl. (9) \textbf{128} (2019), 119--139.
@@ -1379,7 +1555,7 @@ Antonin Chambolle and Vito Crismale, \emph{Existence of strong solutions to the 
 \bibitem{CC21}
 \bysame, \emph{Compactness and lower semicontinuity in {$GSBD$}}, J. Eur. Math. Soc. (JEMS) \textbf{23} (2021), no.~3, 701--719.
 
-\bibitem{CFI16}
+\bibitem{CFI17}
 Sergio Conti, Matteo Focardi, and Flaviana Iurlano, \emph{Integral representation for functionals defined on {$SBD^p$} in dimension two}, Arch. Ration. Mech. Anal. \textbf{223} (2017), no.~3, 1337--1374.
 
 \bibitem{CFI19}
@@ -1397,7 +1573,8 @@ Guy David, \emph{H{\"o}lder regularity of two-dimensional almost-minimal sets in
 \bibitem{DT12}
 Guy David and Tatiana Toro, \emph{Reifenberg parameterizations for sets with holes}, Mem. Amer. Math. Soc. \textbf{215} (2012), no.~1012, vi+102.
 
-\bibitem{Fed69} Herbert Federer, \emph{Geometric measure theory}, Die Grundlehren der mathematischen Wissenschaften, vol. 153, Springer-Verlag, New York, 1969.
+\bibitem{Fed69}
+Herbert Federer, \emph{Geometric measure theory}, Die Grundlehren der mathematischen Wissenschaften, vol. 153, Springer-Verlag, New York, 1969.
 
 \bibitem{FM98}
 Gilles~A. Francfort and Jean-Jacques Marigo, \emph{Revisiting brittle fracture as an energy minimization problem}, J. Mech. Phys. Solids \textbf{46} (1998), no.~8, 1319--1342.
@@ -1406,12 +1583,16 @@ Gilles~A. Francfort and Jean-Jacques Marigo, \emph{Revisiting brittle fracture a
 Manuel Friedrich, \emph{A piecewise {K}orn inequality in {$SBD$} and applications to embedding and density results}, SIAM J. Math. Anal. \textbf{50} (2018), no.~4, 3842--3918.
 
 \bibitem{FLS25reg}
-Manuel Friedrich, Camille Labourie, and Kerrek Stinson, \emph{An epsilon-regularity result for {G}riffith almost-minimizers in the plane}, \href{https://arxiv.org/abs/2310.07670v2}{arXiv:2310.07670v2}, 2025.
+Manuel Friedrich, Camille Labourie, and Kerrek Stinson, \emph{An epsilon-regularity result for {G}riffith almost-minimizers in the plane}, \href{https://arxiv.org/abs/2310.07670v2}{arXiv:2310.07670v2} (2025).
 
 \bibitem{FLS25}
 \bysame, \emph{Strong existence for free discontinuity problems in linear elasticity}, SIAM J. Math. Anal. \textbf{57} (2025), no.~2, 1652--1679.
 
-\bibitem{FLS26} Manuel Friedrich, Camille Labourie, and Kerrek Stinson, \emph{Hausdorff dimension of the singular set for {G}riffith almost-minimizers in the plane}, Trans. Amer. Math. Soc. \textbf{379} (2026), no.~11, 7789--7818.
+\bibitem{FLS26}
+\bysame, \emph{Hausdorff dimension of the singular set for {G}riffith almost-minimizers in the plane}, Trans. Amer. Math. Soc. \textbf{379} (2026), no.~11, 7789--7818.
+
+\bibitem{FS18}
+Manuel Friedrich and Francesco Solombrino, \emph{Quasistatic crack growth in 2d-linearized elasticity}, Ann. Inst. H. Poincar{\'e} C Anal. Non Lin{\'e}aire \textbf{35} (2018), no.~1, 27--64.
 
 \bibitem{Gia83}
 Mariano Giaquinta, \emph{Multiple integrals in the calculus of variations and nonlinear elliptic systems}, Annals of Mathematics Studies, vol. 105, Princeton University Press, Princeton, NJ, 1983.
@@ -1425,14 +1606,19 @@ David Gilbarg and Neil~S. Trudinger, \emph{Elliptic partial differential equatio
 \bibitem{GNR22}
 Michael Goldman, Matteo Novaga, and Berardo Ruffini, \emph{Reifenberg flatness for almost minimizers of the perimeter under minimal assumptions}, Proc. Amer. Math. Soc. \textbf{150} (2022), no.~3, 1153--1165.
 
-\bibitem{Lab26} Camille Labourie, \emph{Uniform rectifiability of brittle fractures in linear elasticity}, \href{https://arxiv.org/abs/2602.20381v2}{arXiv:2602.20381v2}, 2026.
+\bibitem{Gri21}
+Alan~A. Griffith, \emph{The phenomena of rupture and flow in solids}, Philos. Trans. R. Soc. Lond. Ser. A \textbf{221} (1921), 163--198.
+
+\bibitem{Lab26}
+Camille Labourie, \emph{Uniform rectifiability of brittle fractures in linear elasticity}, \href{https://arxiv.org/abs/2602.20381v2}{arXiv:2602.20381v2} (2026).
 
 \bibitem{LL23}
 Camille Labourie and Antoine Lemenant, \emph{Epsilon-regularity for {G}riffith almost-minimizers in any dimension under a separating condition}, Arch. Ration. Mech. Anal. \textbf{247} (2023), no.~6, Paper No. 105, 63.
 
-\bibitem{LL25} Camille Labourie and Antoine Lemenant, \emph{Uniform concentration property for {G}riffith almost-minimizers}, J. Math. Pures Appl. (9) \textbf{194} (2025), Paper No. 103667.
+\bibitem{LL25}
+\bysame, \emph{Uniform concentration property for {G}riffith almost-minimizers}, J. Math. Pures Appl. (9) \textbf{194} (2025), Paper No. 103667.
 
-\bibitem{Lem09}
+\bibitem{Lem10}
 Antoine Lemenant, \emph{Energy improvement for energy minimizing functions in the complement of generalized {R}eifenberg-flat sets}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{9} (2010), no.~2, 351--384.
 
 \bibitem{Lem11}
